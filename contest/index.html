@@ -7,14 +7,14 @@
 <main><header><b>◇ ATLAS ECO</b><span>私有审阅　 /　 GitHub 私有　 /　 尚未投稿</span></header>
 <div class="hero"><div><small>JLC EDA　 /　 智能改版验收</small><h1>改了 <em>11</em> 条，<br>为什么还要拦？</h1><p>漏改 R1，多改 Q1，两个错误刚好抵消。<br>切换「正常同步」和「等数替换」，看右侧命中数。</p><div class="nav"><a href="../demo/index.html">打开五组对照 ↗</a><a href="Materials/entry.html">看参赛文案</a></div></div>
 <div><video id="film" controls preload="metadata" playsinline poster="Media/cover.png" src="Media/Atlas-ECO.mp4">请用本地播放器打开 MP4。</video>
-<div class="chap"><button data-t="17.1"><b>00:17</b> 运行</button><button data-t="31.9"><b>00:32</b> 对照</button><button data-t="47.3"><b>00:47</b> 等数替换</button><button data-t="65.8"><b>01:06</b> 原生复验</button><button data-t="77.6"><b>01:18</b> 两板案例</button></div></div></div>
+<div class="chap"><button data-t="17"><b>00:17</b> 运行</button><button data-t="31.44"><b>00:31</b> 对照</button><button data-t="47.28"><b>00:47</b> 等数替换</button><button data-t="64.52"><b>01:05</b> 原生复验</button><button data-t="77.84"><b>01:18</b> 两板案例</button></div></div></div>
 <div class="cards"><div><small>ATLASBENCH　 /　 原生复验</small><strong>25 / 25</strong><p>引脚与焊盘网络一致。<br>改后 ERC、DRC 通过，飞线 0。</p></div><div><small>POCKET2 + ASM2464　 /　 离线注入</small><strong>42 / 42</strong><p>两板分别拦截 28、14 个故障样本。<br>两组正常字段都匹配。</p></div><div><small>ASM2464　 /　 保留的警告</small><strong class="warn">REVIEW</strong><p>原有属性警告涉及 12 个对象。<br>改版前后相同，仍需复核。</p></div></div>
 <section id="review"><div class="top"><h2>先看这三份证据</h2><a href="Materials/Atlas-ECO.pdf">查看两页评审摘要 ↗</a></div>
 <p>演示板和真实板的证据分开保存。下列报告只涉及从零创建的教学工程，都可在本地查看。</p>
 <div class="links"><a href="../demo/plan/preview.html">① 核对允许改的 11 项</a><a href="../demo/same/report.html">② 看 R1、Q1 如何被拦截</a><a href="../demo/native/report.html">③ 看正常副本原生报告</a></div></section>
 <section class="cols"><article><h3>复现工程</h3><p>下载整个仓库，解压后进入含 README 的目录。用 Python 3.11+ 运行以下命令，打开新生成的 runs/demo/index.html。</p><code>python -m bench.replay runs/demo</code>
 <div class="links"><a href="../demo/index.html">交互报告</a><a href="../bench/AtlasBench.epro2">原始工程</a><a href="../demo/candidate.epro2">正常副本</a><a href="../README.md">中文说明</a></div></article>
-<article><h3>视频与参赛材料</h3><p>1 分 36 秒，1080p。已加入普通话男声讲解和中文字幕。包含本机输出与页面操作，原生结果以复验摘要呈现。</p><div class="links"><a href="Media/Atlas-ECO.mp4">视频</a><a href="Media/cover.png">封面</a><a href="Media/Atlas-ECO.srt">字幕</a><a href="Media/script.md">分镜与旁白稿</a></div>
+<article><h3>视频与参赛材料</h3><p>1 分 36 秒，1080p。普通话男声讲解，配中文字幕。跳到 00:47，看漏改的 R1 和多改的 Q1 怎么让总数回到 11 条。</p><div class="links"><a href="Media/Atlas-ECO.mp4">视频</a><a href="Media/cover.png">封面</a><a href="Media/Atlas-ECO.srt">字幕</a><a href="Media/script.md">分镜与旁白稿</a></div>
 <div class="links"><a href="Materials/entry.md">文案原稿</a><a href="Materials/checklist.md">发布前清单</a><a href="Materials/verify.md">完整复验说明</a></div></article></section>
 <footer>仅供私有审阅。两块真实 PCB 只收录核验摘要，没有放入原板、工程账户或原始运行日志。源文件和四份故障副本仅用于测试。</footer></main>
 <script>const v=document.getElementById('film');for(const x of document.querySelectorAll('button'))x.onclick=()=>{v.currentTime=Number(x.dataset.t);v.play().catch(()=>{})}</script></html>
