@@ -142,13 +142,14 @@ return eda.sys_FileManager.importProjectByProjectFile(f,"JLCEDA Pro",undefined,
             data = self.invoke("""return {project:(await eda.dmt_Project.getCurrentProjectInfo())?.uuid,
                                    boards:await eda.dmt_Board.getAllBoardsInfo()};""")
             target = [b for b in data.get("boards") or [] if b.get("name") == board]
-            if data.get("project") == self.info["project"] and len(target) == 1:
+            if data.get("project") and data["project"] == self.info.get("project",data["project"]) and len(target) == 1:
                 b = target[0]
                 if (b.get("pcb") or {}).get("uuid") and (b.get("schematic") or {}).get("page"):
                     break
             time.sleep(1)
         else:
             raise RuntimeError("target not ready " + str(data)[:350])
+        self.info.setdefault("project",data["project"])
         ids = [b["uuid"], b["schematic"]["uuid"], b["pcb"]["uuid"]]
         check(ids == self.info.setdefault("board", ids), "board changed")
         self.setup = "const P=" + json.dumps(data["project"]) + ", ids=" + json.dumps(ids) + ";\n" + PRELUDE
@@ -169,6 +170,7 @@ return await eda.pcb_Document.save();""")
         for kind, code in (("erc", ERC), ("drc", DRC)):
             value = self.invoke(self.setup + code)
             (self.out / (kind + ".json")).write_text(json.dumps(value, ensure_ascii=False))
+            self.info.setdefault("evidenceHashes",{})[kind] = digest(self.out / (kind + ".json"))
             check(isinstance(value["details"], list) and type(value["clean"]) is bool, kind)
             self.info[kind] = {k:v for k,v in value.items() if k not in ("details","netlist")}
             self.info[kind]["count"] = len(value["details"])
@@ -223,8 +225,9 @@ def main():
     p.add_argument("board")
     p.add_argument("out", type=Path)
     p.add_argument("--cli", type=Path, required=True)
+    p.add_argument("--keep-local",action="store_true",help="retain the closed .eprj3 copy")
     args = p.parse_args()
-    check(args.source.suffix.lower() == ".epro2", "need .epro2")
+    check(args.source.suffix.lower() in (".epro2",".eprj3"), "need .epro2 or closed .eprj3")
     args.out.mkdir(parents=True, exist_ok=False)
     before = digest(args.source)
     with tempfile.TemporaryDirectory(prefix="atlas-") as tmp:
@@ -232,8 +235,22 @@ def main():
         runner.info["input"] = before
         try:
             runner.start()
-            path = runner.import_copy(args.source)
+            if args.source.suffix.lower() == ".eprj3":
+                check(not any(Path(str(args.source)+x).exists() for x in ("-wal","-journal","-shm")),
+                      "close the source before copying")
+                path = Path(tmp) / args.source.name
+                shutil.copyfile(args.source,path)
+            else:
+                path = runner.import_copy(args.source)
             runner.verify(path, args.board)
+            if args.keep_local:
+                time.sleep(2)
+                check(not any(Path(str(path)+x).exists() and Path(str(path)+x).stat().st_size
+                              for x in ("-wal","-journal")), "uncheckpointed native copy")
+                isolated = path.parents[0]
+                copied = args.out / "project"
+                shutil.copytree(isolated,copied)
+                runner.info["local"]=dict(name=path.name, files=sum(x.is_file() for x in copied.rglob("*")))
             runner.info["finished"] = True
         except Exception as exc:
             runner.info["error"] = str(exc)

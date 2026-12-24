@@ -63,9 +63,9 @@ class Archive:
                 continue
             left, sep, right = record.rstrip(b"\r\n").partition(b"||")
             need(sep, "invalid record")
-            header = json.loads(left)
+            header = json.loads(left, object_pairs_hook=unique)
             typ = header["type"]
-            body = json.loads(right.removesuffix(b"|") or b"null")
+            body = json.loads(right.removesuffix(b"|") or b"null", object_pairs_hook=unique)
             if typ == "DOCHEAD":
                 doc = body["docType"], body["uuid"]
                 self.heads[doc] = body
@@ -177,7 +177,7 @@ class Board:
         symbol, part = self.pair(ref)
         device = self.arc.meta("DEVICE", symbol.link("Device")).get("attributes", {})
         sid = symbol.link("Footprint") or device.get("Footprint")
-        pid = part.link("Footprint")
+        pid = part.link("Footprint") or self.arc.meta("DEVICE", part.link("Device")).get("attributes", {}).get("Footprint")
         need(sid and pid and self.pads(sid) and self.pads(pid), f"{ref}: no resolvable pads")
         binding = (self.arc.meta("FOOTPRINT",pid).get("source") or "").split("|")[0]
         def centers(fid):
