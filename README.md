@@ -14,7 +14,7 @@
 
 [演示视频 · 1 分 36 秒](contest/Media/Atlas-ECO.mp4) · [两页评审摘要](contest/Materials/Atlas-ECO.pdf) · [作品介绍与验收表](contest/Materials/entry.md) · [复现说明](contest/Materials/verify.md)
 
-完整下载后，打开 [contest/index.html](contest/index.html) 播放视频和切换案例。视频是 1080p 中文字幕版。00:47 展示两项错误如何抵消，01:06 展示编辑器重开结果，01:18 进入两套真实工程的对照。视频未公开发布，作品未投稿。
+完整下载后，打开 [contest/index.html](contest/index.html) 播放视频和切换案例。视频是 1080p 普通话配音版，带中文字幕。00:47 展示两项错误如何抵消，01:06 展示编辑器重开结果，01:18 进入两套真实工程的对照。视频未公开发布，作品未投稿。
 
 ## 跟着视频跑一次
 
