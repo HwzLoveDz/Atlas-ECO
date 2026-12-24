@@ -1,0 +1,20 @@
+{
+  "board": "B2-6L-R3",
+  "request": "仅为 C106 和 C305 在 PCB 实例上显式补齐原理图中的供应商料号和制造商型号。保留 R1，不改布线或封装。",
+  "host": "Codex / GPT-6",
+  "sync": [
+    {
+      "refs": [
+        "C106",
+        "C305"
+      ],
+      "fields": [
+        "Supplier Part",
+        "Manufacturer Part"
+      ]
+    }
+  ],
+  "protect": [
+    "R1"
+  ]
+}
