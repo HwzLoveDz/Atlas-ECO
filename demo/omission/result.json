@@ -1,0 +1,29 @@
+{
+  "plan": "aff8720848310b5051758cec432a5c40f4f17ed7d3d78fc6155232608bcd32cd",
+  "source": "be638566ddf4edb12e8d34054d41cf6b6f2d698ab710f7d3777c10d22b92dddd",
+  "status": "BLOCK",
+  "errors": [
+    "副本存在未授权差异或漏改。"
+  ],
+  "diff": {
+    "ok": false,
+    "passed": [
+      "R2.阻值标注@PCB",
+      "R3.阻值标注@PCB",
+      "R4.阻值标注@PCB",
+      "R5.阻值标注@PCB",
+      "R6.阻值标注@PCB",
+      "R7.阻值标注@PCB",
+      "R8.阻值标注@PCB",
+      "R9.阻值标注@PCB",
+      "R10.阻值标注@PCB",
+      "R11.阻值标注@PCB"
+    ],
+    "missing": [
+      "R1.阻值标注@PCB"
+    ],
+    "extra": [],
+    "records": 10,
+    "candidate": "720e70fa7ae9949c54d62d5b47318c3b2e803830dd626f09e57512054597b052"
+  }
+}

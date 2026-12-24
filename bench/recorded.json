@@ -1,0 +1,27 @@
+{
+  "source": "be638566ddf4edb12e8d34054d41cf6b6f2d698ab710f7d3777c10d22b92dddd",
+  "candidate": "4813b9dfc6eadc4d83b2a3f58f896d2026273c79fa9f7a95c0ca0401ccc97e5b",
+  "plan": "aff8720848310b5051758cec432a5c40f4f17ed7d3d78fc6155232608bcd32cd",
+  "matchingPads": 25,
+  "version": "JLCEDA Pro 4.1.126.e878aa07",
+  "before": {
+    "erc": true,
+    "drc": false,
+    "ratlines": 0,
+    "ercRules": [],
+    "drcRules": [
+      "Netlist Error"
+    ]
+  },
+  "after": {
+    "erc": true,
+    "drc": true,
+    "ratlines": 0,
+    "ercRules": [],
+    "drcRules": []
+  },
+  "schematicPins": 25,
+  "stable": true,
+  "records": 385,
+  "resolved": 1
+}

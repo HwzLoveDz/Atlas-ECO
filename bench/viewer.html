@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Atlas ECO · 11 项改版复验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1118;color:#ecf3f8;font:16px/1.5 "Microsoft YaHei",system-ui,sans-serif;--green:#6cf0c2;--orange:#ff976d;--ink:#a7baca;--rule:#293a49}
+main{max-width:1500px;margin:auto;padding:19px 4%}header,.bar,.top,nav,.tip{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:0 0 14px;border-bottom:1px solid var(--rule)}b{font-weight:600}small,.mono,.k{font:15px/1.5 Consolas,monospace;letter-spacing:.3px;color:var(--ink)}
+.logo{font:bold 24px Consolas;letter-spacing:.5px}.logo i{font-style:normal;color:var(--green)}
+i.pin{display:inline-block;width:10px;height:10px;border:2px solid currentColor;transform:rotate(45deg);margin:0 10px 1px 3px}
+h1{font-size:clamp(25px,2.5vw,41px);line-height:1.3;margin:20px 0 6px;letter-spacing:-.6px}
+p{color:var(--ink);margin:0}#req{font-size:18px}button,a{font:inherit;color:inherit;cursor:pointer}
+nav{justify-content:start;margin:20px 0 14px;gap:7px;flex-wrap:wrap}button{background:#15212c;padding:9px 16px;border-radius:7px;border:1px solid var(--rule);color:#bbcad7}
+button:hover{border-color:#7b96a9}button[aria-pressed="true"]{color:#061c18;background:var(--green);font-weight:bold;border-color:var(--green)}
+.board,.result,footer{background:#111c27;border:1px solid var(--rule);border-radius:12px;min-width:0}
+.panes{display:grid;grid-template-columns:1.88fr 1fr;gap:14px}.top{padding:16px 20px}.top b{font-size:19px}
+svg{display:block;width:100%;background:radial-gradient(ellipse,#152c36,#0c1620);border-block:1px solid var(--rule)}
+svg text{font-family:Consolas,monospace;font-weight:bold}
+.tip{padding:13px 20px;color:var(--ink);font-size:15px}.tip i{border-radius:50%;width:9px;height:9px;display:inline-block;margin-right:7px}
+.result{padding:19px 24px;display:flex;flex-direction:column;gap:10px}
+.bad{color:var(--orange)}.ok{color:var(--green)}#verdict{font-weight:700;font-size:27px}#summary{font-size:17px;min-height:55px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:8px 0 11px;border-block:1px solid var(--rule);color:var(--ink)}.metrics strong{font:600 34px Consolas;color:white;display:block;letter-spacing:-1px}
+#findings{font:16px/1.65 "Microsoft YaHei";overflow-wrap:anywhere}.controls{margin-top:auto}
+a{color:var(--green);text-decoration:none;border-bottom:1px solid #3e736a}
+footer{margin:15px 0 4px;padding:16px 22px}.readings{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:15px;margin:10px 0 0}
+.readings div{border-left:1px solid var(--rule);padding-left:17px}.readings div:first-child{border:0;padding:0}
+.readings strong{display:block;font-size:21px}.readings small{font-size:14px}
+#caption{font-size:14px;color:var(--ink);margin:10px 0}
+@media(max-width:990px){.panes{grid-template-columns:1fr}.readings{grid-template-columns:1fr 1fr}.bar,.tip,.top{flex-wrap:wrap}button{padding:7px 10px;font-size:14px}.top small{font-size:12px}.result{gap:8px}header small{font-size:12px}#req{font-size:16px}}
+</style>
+<main>
+<header><div class="logo"><i><i class="pin"></i>ATLAS</i> ECO</div><small>ATLASBENCH　 /　 01　·　ECO REVIEW</small></header>
+<h1>改动正好 11 项，为什么还要拦？</h1>
+<p id="req"></p>
+<nav id="tabs" aria-label="核对样例"></nav>
+<div class="panes"><div class="board">
+<div class="top"><b>PCB 顶视图</b><small>34.29 × 13.72 mm　 /　 12 PARTS</small></div>
+<svg viewBox="-50 -30 1450 620" role="img" aria-label="由当前案例生成的焊盘、走线与差异"></svg>
+<div class="tip"><span><i style="background:var(--green)"></i>按要求修改</span><span><i style="background:#ffca74"></i>要求保留</span><span><i style="background:var(--orange)"></i>漏改或越界</span><span>焊盘与走线投影</span></div>
+</div><div class="result" aria-live="polite">
+<div class="bar"><b id="verdict"></b><small id="status"></small></div>
+<p id="summary"></p>
+<div class="metrics"><div>变化记录<strong id="count"></strong></div><div>字段命中<strong id="matched"></strong></div></div>
+<div id="findings"></div>
+<div class="controls bar"><a id="details">查看原始报告 ↗</a><small id="sha"></small></div>
+</div></div>
+<footer>
+<div class="bar"><b id="proof"></b><small id="version"></small></div>
+<div class="readings" id="readings"></div>
+</footer>
+<p id="caption"></p>
+</main>
+<script>
+const data=/*EVIDENCE*/null;
+const labels={normal:"正常同步",omission:"漏改一项",extra:"多改一项",same:"等数替换",swap:"交换焊盘"};
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+$("req").textContent=data.plan;
+const tips={
+normal:"11 个阻值标注全部匹配。Q1 的封装与焊盘坐标保持原样。",
+omission:"R1 的阻值标注在 PCB 实例中缺失，其他十项仍然正确。",
+extra:"11 个值都对，但 Q1 被换成了两焊盘封装，超出本次改版范围。",
+same:"总数仍是 11。R1 少改一个字段，Q1 多改一个封装，两处都要指出。",
+swap:"Q1 的封装名称没变。按脚号核对，同一脚号的中心位置已经变化。"};
+function select(k){
+ let obj=data.states[k], d=obj.diff;
+ for(const b of document.querySelectorAll("nav button"))b.setAttribute("aria-pressed",b.id===k?"true":"false");
+ let grid='<defs><pattern id="dot" width="26" height="26" patternUnits="userSpaceOnUse"><circle r="1.5" fill="#446075" cx="6" cy="6"/></pattern></defs><rect x="-50" y="-30" width="1450" height="620" fill="url(#dot)"/><rect x="0" y="0" width="1350" height="540" fill="#112e32" stroke="#498286" stroke-width="3"/>';
+ for(const [x,y,u,v] of data.tracks)grid+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="#467f83" stroke-width="12" stroke-linecap="round"/>';
+ for(const [r,x,y,a,pads,value,title] of obj.parts){
+   let q=r==='Q1', wrong=q ? Object.keys(obj.delta).length>0:!value;
+   let color=wrong?"#ff926c":q?"#ffd181":"#63ebc1",w=q?102:69,ht=q?97:39;
+   grid+='<g transform="translate('+x+' '+y+')"><title>'+esc(r+" · "+(value||title))+'</title>';
+   grid+='<rect x="-'+w+'" y="-'+ht+'" width="'+w*2+'" height="'+ht*2+'" rx="12" fill="'+(wrong?'#5d3027':'#10232c')+'" stroke="'+color+'" stroke-width="'+(wrong?5:2)+'"/>';
+   grid+='<text fill="'+color+'" x="0" text-anchor="middle" y="-'+(ht+14)+'" font-size="31">'+esc(r)+'</text>';
+   for(const [n,px,py] of pads){
+     let sign=a===180?-1:1;
+     grid+='<g transform="translate('+px*sign+' '+py*sign+')"><rect x="-20" y="-22" width="40" height="44" rx="4" fill="'+color+'"/><text text-anchor="middle" y="10" font-size="29" fill="#10212c">'+esc(n)+'</text></g>';
+   }
+   if(!q)grid+='<text fill="'+color+'" x="0" text-anchor="middle" y="77" font-size="27">'+(value?esc(value.replace(" kOhm","kΩ")):"MISS")+'</text>';
+   grid+='</g>';
+ }
+ document.querySelector("svg").innerHTML=grid;
+ $("verdict").className=d.ok?"ok":"bad";$("verdict").textContent=d.ok?"范围一致":"已拦截";
+ $("status").textContent=d.ok?"DIFF OK":"BLOCK";$("summary").textContent=tips[k];
+ $("count").textContent=d.records;$("matched").textContent=d.passed.length+" / 11";
+ $("sha").textContent=d.candidate.slice(0,10);
+ let items=d.missing.map(v=>"漏改　"+v.split("@")[0]);
+ if(k==="swap"){
+   for(const n of Object.keys(obj.delta))items.push("Q1."+n+"　偏移 "+obj.delta[n].mm.toFixed(2)+" mm");
+ } else if(d.extra.some(v=>v.includes('Q1.')))items.push("越界　Q1.Footprint");
+ $("findings").innerHTML=items.length?items.map(v=>'<div class="bad">'+esc(v)+'</div>').join(""):'<div class="ok">通过　R1 – R11</div><div>保留　Q1 · 20 段走线</div>';
+ $("details").href=k+"/report.html";
+}
+for(const [k,v] of Object.entries(labels)){
+ let b=document.createElement("button");b.id=k;b.textContent=v;b.onclick=()=>select(k);$("tabs").appendChild(b);
+}
+select("normal");
+let rr=data.run;
+$("proof").textContent="正常副本 · "+(data.current?"本次原生复验":rr?"随附原生复验记录":"未加载原生结果");
+$("version").textContent=rr?rr.version:"OFFLINE";
+if(rr){
+ let fields=[["DRC 问题组",rr.before.drcRules.length+" → "+rr.after.drcRules.length],
+ ["原理图 ERC",rr.after.erc?"通过":"待复核"],["引脚对焊盘",rr.matchingPads+" / 25"],["飞线",String(rr.after.ratlines)]];
+ for(let [l,v] of fields)$("readings").innerHTML+='<div><small>'+esc(l)+'</small><strong>'+esc(v)+'</strong></div>';
+}
+$("caption").textContent="规则 "+data.approval.slice(0,12)+"　·　"+data.probes+" 个离线反例　·　上方切换实存副本，异常副本只做离线检查。";
+</script></html>

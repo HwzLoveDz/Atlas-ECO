@@ -1,19 +1,61 @@
-# Atlas ECO · 硬件改版验收 Agent
+# Atlas ECO | JLC EDA 智能改版验收 Agent
 
 #嘉立创EDA AI生态热身赛
 
-**只同步 11 个字段，却出现第 12 个封装刷新，怎么办？** Atlas ECO 先生成逐字段验收规则，再在本地副本改版。即使漏改一个属性又混入一个封装刷新，总数仍为 11，也要分别抓到漏改和越界。
+**只让 AI 同步 11 个字段。结果也改了 11 条，为什么还要拦？**
 
-## 一分钟跑样例
+在这块示例板上，漏掉 R1 的阻值标注，再把 Q1 的三焊盘封装换成两个，数量刚好抵消。Atlas ECO 把一句改版要求变成逐对象的验收规则，写入副本之后，独立读回哪些字段改对了、哪个封装越界了。验收报告把两处问题分别指出来。
+
+[五组交互对照](demo/index.html) · [原生核验报告](demo/native/report.html) · [改动范围](demo/plan/preview.html)
+
+下载整个仓库并解压后，双击 demo/index.html 查看已生成的五组对照。网页直接读取随包数据，无需启动服务。GitHub 文件预览会显示 HTML 源码。
+
+## 跟着视频跑一次
+
+下载并解压完整源码，进入含本文件的目录。安装 Python 3.11 或以上版本，以下命令只用标准库，不需要登录、联网、模型密钥或安装 EDA。Windows 若只有 py 启动器，可将 python 换成 py -3。每次重放使用新的输出目录。
+
+```sh
+python -m bench.replay runs/demo
+```
+
+打开 `runs/demo/index.html`。先点“正常同步”，再点“等数替换”。两次变化记录都是 11，右边的命中数从 11 降到 10。点“查看原始报告”核对对象、字段和保护范围。下表五组由同一条命令一次生成，脚本逐项检查预期，不符合时以非零退出码结束。
+
+| 案例 | 可打开的文件，均在 runs/demo 下 | 预期结果 |
+|---|---|---|
+| 正常同步 | candidate.epro2 | 11 条记录，11/11 命中，离线状态 OFFLINE |
+| 漏改一项 | reject-omission.epro2 | 10 条，缺 R1 的阻值标注，BLOCK |
+| 多改一项 | reject-extra.epro2 | 12 条，额外刷新 Q1.Footprint，BLOCK |
+| 等数替换 | reject-same.epro2 | 11 条，缺 R1 同时多改 Q1，BLOCK |
+| 交换焊盘 | reject-swap.epro2 | 13 条，Q1 封装名称相同，1、2 脚各偏移 2.54 mm，BLOCK |
+
+[原始教学工程](bench/AtlasBench.epro2) 由 [生成器](bench/build.py) 独立创建。板上是串联的 R1–R11 与三端测试件 Q1，12 个网络、25 个焊盘、20 段走线，不含真实客户图纸。Q1 是模拟历史封装冲突的自建测试件，不是可采购器件。工程用于学习验收，禁止用故障副本生产。在嘉立创 EDA 专业版导入原始工程和正常副本时请分开导入到本地空目录，避免同名覆盖。
+
+### 规则和原生结果怎么来的
+
+1. Codex / GPT-6 在对话中把需求整理成 [意图](bench/intent.json)。重放复用已保存的意图，程序查询工程取值，按唯一 ID 核对实例。只有与 [预先核对的计划](bench/approved.json) 摘要一致的教学工程能自动执行。对用户工程应单独完成审核。
+2. 核对器从归档重新读取结果，分别写出上表的五份副本，并在正常组上做 27 个离线反例测试。它们和四份错误工程有重合，不能相加为独立样本数。
+3. [原生复验摘要](bench/recorded.json) 来自 JLCEDA Pro 4.1.126.e878aa07 的两次独立导入、保存、关闭和重开。正常改版消除 1 组网表差异，ERC 和 DRC 均通过，飞线 0，25/25 引脚网络对应。离线重跑只读取匹配的历史摘要，未附本次原生证据时不能得到原生 PASS。
+
+**可选的本机原生复验。** 先跑完上面的命令。在已装 Linux 版专业版 CLI 与 xvfb-run 的 Linux 或 WSL 使用同一个 Python 环境和文件系统。把 /path/to/lceda-pro 换成实际程序路径，依次运行，保留两个原生证据目录。第三步同时复验离线案例和原生重开差异。
+
+```sh
+xvfb-run -a python3 atlas/native.py bench/AtlasBench.epro2 AtlasBench runs/bench-before --cli /path/to/lceda-pro
+xvfb-run -a python3 atlas/native.py runs/demo/candidate.epro2 AtlasBench runs/bench-after --cli /path/to/lceda-pro
+python3 -m bench.replay runs/rechecked --native runs/bench-before runs/bench-after
+```
+
+预期 `native PASS`、11/11 命中、25/25 引脚网络一致、ERC OK、DRC OK、飞线 0。编辑器版本、原件或候选摘要不同，需重新采集证据。正常同步通过只表示上述检查满足预期，不判断原理正确性、器件选型、可制造性或实物性能。
+
+## 补充测试 · 兼容换料与规则失效
 
 Python 3.11+，标准库即可。到仓库根目录执行，输出目录须为新目录。
 
 ```sh
 python -m unittest discover -v
-python -m examples.demo runs/demo
+python -m examples.demo runs/unit
 ```
 
-打开 `runs/demo/normal/report.html`。演示器只会自动批准自己刚生成的合成数据，无法传入真实板。以下路径均相对 `runs/demo/`。
+打开 `runs/unit/normal/report.html`。演示器只会自动批准自己刚生成的合成数据，无法传入真实板。以下路径均相对 `runs/unit/`。
 
 | 输入与动作 | 预期 | 复核入口 |
 |---|---|---|

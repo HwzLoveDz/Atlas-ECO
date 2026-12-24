@@ -1,0 +1,479 @@
+{
+  "schema": 1,
+  "source": "be638566ddf4edb12e8d34054d41cf6b6f2d698ab710f7d3777c10d22b92dddd",
+  "board": "AtlasBench",
+  "ids": [
+    "605499c39d76722d",
+    "3ea664ab34551810",
+    "7e0ef51c61e98612"
+  ],
+  "intent": {
+    "request": "只把 R1 至 R11 的阻值标注从原理图同步到 PCB，保留 Q1 的封装，走线不动。",
+    "host": "Codex / GPT-6",
+    "board": "AtlasBench",
+    "sync": [
+      {
+        "refs": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8",
+          "R9",
+          "R10",
+          "R11"
+        ],
+        "fields": [
+          "阻值标注"
+        ]
+      }
+    ],
+    "protect": [
+      "Q1"
+    ]
+  },
+  "guards": [
+    "all other rows and fields",
+    "schematic pins",
+    "PCB pad nets",
+    "device and footprint",
+    "copper, geometry and stack",
+    "attachments",
+    "other boards"
+  ],
+  "changes": [
+    {
+      "ref": "R1",
+      "field": "阻值标注",
+      "record": [
+        "PCB",
+        "7e0ef51c61e98612",
+        "COMPONENT",
+        "7977f06599659c77"
+      ],
+      "path": [
+        "attrs",
+        "阻值标注"
+      ],
+      "old": [
+        false,
+        null
+      ],
+      "value": "1 kOhm"
+    },
+    {
+      "ref": "R2",
+      "field": "阻值标注",
+      "record": [
+        "PCB",
+        "7e0ef51c61e98612",
+        "COMPONENT",
+        "3649914323ae98e3"
+      ],
+      "path": [
+        "attrs",
+        "阻值标注"
+      ],
+      "old": [
+        false,
+        null
+      ],
+      "value": "2 kOhm"
+    },
+    {
+      "ref": "R3",
+      "field": "阻值标注",
+      "record": [
+        "PCB",
+        "7e0ef51c61e98612",
+        "COMPONENT",
+        "fec793cf05c53a91"
+      ],
+      "path": [
+        "attrs",
+        "阻值标注"
+      ],
+      "old": [
+        false,
+        null
+      ],
+      "value": "3 kOhm"
+    },
+    {
+      "ref": "R4",
+      "field": "阻值标注",
+      "record": [
+        "PCB",
+        "7e0ef51c61e98612",
+        "COMPONENT",
+        "43f60c0036e55db5"
+      ],
+      "path": [
+        "attrs",
+        "阻值标注"
+      ],
+      "old": [
+        false,
+        null
+      ],
+      "value": "4 kOhm"
+    },
+    {
+      "ref": "R5",
+      "field": "阻值标注",
+      "record": [
+        "PCB",
+        "7e0ef51c61e98612",
+        "COMPONENT",
+        "e22db0b73a518ca8"
+      ],
+      "path": [
+        "attrs",
+        "阻值标注"
+      ],
+      "old": [
+        false,
+        null
+      ],
+      "value": "5 kOhm"
+    },
+    {
+      "ref": "R6",
+      "field": "阻值标注",
+      "record": [
+        "PCB",
+        "7e0ef51c61e98612",
+        "COMPONENT",
+        "1bc0d0fb4e7fb85d"
+      ],
+      "path": [
+        "attrs",
+        "阻值标注"
+      ],
+      "old": [
+        false,
+        null
+      ],
+      "value": "6 kOhm"
+    },
+    {
+      "ref": "R7",
+      "field": "阻值标注",
+      "record": [
+        "PCB",
+        "7e0ef51c61e98612",
+        "COMPONENT",
+        "c7dcf8dda2af7214"
+      ],
+      "path": [
+        "attrs",
+        "阻值标注"
+      ],
+      "old": [
+        false,
+        null
+      ],
+      "value": "7 kOhm"
+    },
+    {
+      "ref": "R8",
+      "field": "阻值标注",
+      "record": [
+        "PCB",
+        "7e0ef51c61e98612",
+        "COMPONENT",
+        "961c244649f3c2c3"
+      ],
+      "path": [
+        "attrs",
+        "阻值标注"
+      ],
+      "old": [
+        false,
+        null
+      ],
+      "value": "8 kOhm"
+    },
+    {
+      "ref": "R9",
+      "field": "阻值标注",
+      "record": [
+        "PCB",
+        "7e0ef51c61e98612",
+        "COMPONENT",
+        "831b89c09d1d32c7"
+      ],
+      "path": [
+        "attrs",
+        "阻值标注"
+      ],
+      "old": [
+        false,
+        null
+      ],
+      "value": "9 kOhm"
+    },
+    {
+      "ref": "R10",
+      "field": "阻值标注",
+      "record": [
+        "PCB",
+        "7e0ef51c61e98612",
+        "COMPONENT",
+        "9eb08a55a8db9489"
+      ],
+      "path": [
+        "attrs",
+        "阻值标注"
+      ],
+      "old": [
+        false,
+        null
+      ],
+      "value": "10 kOhm"
+    },
+    {
+      "ref": "R11",
+      "field": "阻值标注",
+      "record": [
+        "PCB",
+        "7e0ef51c61e98612",
+        "COMPONENT",
+        "3f18a358e5dd88ca"
+      ],
+      "path": [
+        "attrs",
+        "阻值标注"
+      ],
+      "old": [
+        false,
+        null
+      ],
+      "value": "11 kOhm"
+    }
+  ],
+  "linked": {
+    "Q1": {
+      "uid": "626bda6577e0f7e2",
+      "page": "01_Resistor_ladder",
+      "pins": [
+        [
+          "1",
+          "HIGH"
+        ],
+        [
+          "2",
+          "LOW"
+        ],
+        [
+          "3",
+          "MID"
+        ]
+      ],
+      "package": "6a0c18083072f483",
+      "source": "6a0c18083072f483"
+    },
+    "R1": {
+      "uid": "f4210580f93e5200",
+      "page": "01_Resistor_ladder",
+      "pins": [
+        [
+          "1",
+          "HIGH"
+        ],
+        [
+          "2",
+          "N01"
+        ]
+      ],
+      "package": "fd3125be3e7bae60",
+      "source": "fd3125be3e7bae60"
+    },
+    "R10": {
+      "uid": "078f8baaa3b581be",
+      "page": "01_Resistor_ladder",
+      "pins": [
+        [
+          "1",
+          "N09"
+        ],
+        [
+          "2",
+          "N10"
+        ]
+      ],
+      "package": "fd3125be3e7bae60",
+      "source": "fd3125be3e7bae60"
+    },
+    "R11": {
+      "uid": "dffd44d9d6e799d5",
+      "page": "01_Resistor_ladder",
+      "pins": [
+        [
+          "1",
+          "N10"
+        ],
+        [
+          "2",
+          "LOW"
+        ]
+      ],
+      "package": "fd3125be3e7bae60",
+      "source": "fd3125be3e7bae60"
+    },
+    "R2": {
+      "uid": "fd161a2ab56e2101",
+      "page": "01_Resistor_ladder",
+      "pins": [
+        [
+          "1",
+          "N01"
+        ],
+        [
+          "2",
+          "N02"
+        ]
+      ],
+      "package": "fd3125be3e7bae60",
+      "source": "fd3125be3e7bae60"
+    },
+    "R3": {
+      "uid": "52e9a001e1259a03",
+      "page": "01_Resistor_ladder",
+      "pins": [
+        [
+          "1",
+          "N02"
+        ],
+        [
+          "2",
+          "N03"
+        ]
+      ],
+      "package": "fd3125be3e7bae60",
+      "source": "fd3125be3e7bae60"
+    },
+    "R4": {
+      "uid": "45b8553cc7de9f75",
+      "page": "01_Resistor_ladder",
+      "pins": [
+        [
+          "1",
+          "N03"
+        ],
+        [
+          "2",
+          "N04"
+        ]
+      ],
+      "package": "fd3125be3e7bae60",
+      "source": "fd3125be3e7bae60"
+    },
+    "R5": {
+      "uid": "fd56471d2b89106c",
+      "page": "01_Resistor_ladder",
+      "pins": [
+        [
+          "1",
+          "N04"
+        ],
+        [
+          "2",
+          "N05"
+        ]
+      ],
+      "package": "fd3125be3e7bae60",
+      "source": "fd3125be3e7bae60"
+    },
+    "R6": {
+      "uid": "ab849cae2e87b2cf",
+      "page": "01_Resistor_ladder",
+      "pins": [
+        [
+          "1",
+          "N05"
+        ],
+        [
+          "2",
+          "MID"
+        ]
+      ],
+      "package": "fd3125be3e7bae60",
+      "source": "fd3125be3e7bae60"
+    },
+    "R7": {
+      "uid": "569cc43d6f7cea20",
+      "page": "01_Resistor_ladder",
+      "pins": [
+        [
+          "1",
+          "MID"
+        ],
+        [
+          "2",
+          "N07"
+        ]
+      ],
+      "package": "fd3125be3e7bae60",
+      "source": "fd3125be3e7bae60"
+    },
+    "R8": {
+      "uid": "bce5b7f5ba73d5de",
+      "page": "01_Resistor_ladder",
+      "pins": [
+        [
+          "1",
+          "N07"
+        ],
+        [
+          "2",
+          "N08"
+        ]
+      ],
+      "package": "fd3125be3e7bae60",
+      "source": "fd3125be3e7bae60"
+    },
+    "R9": {
+      "uid": "a14035051708da37",
+      "page": "01_Resistor_ladder",
+      "pins": [
+        [
+          "1",
+          "N08"
+        ],
+        [
+          "2",
+          "N09"
+        ]
+      ],
+      "package": "fd3125be3e7bae60",
+      "source": "fd3125be3e7bae60"
+    }
+  },
+  "nets": [
+    "HIGH",
+    "LOW",
+    "MID",
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09",
+    "N10"
+  ],
+  "hazards": [],
+  "stats": {
+    "board": "AtlasBench",
+    "pages": 1,
+    "components": 12,
+    "lines": 20,
+    "vias": 0,
+    "padNets": 25
+  }
+}

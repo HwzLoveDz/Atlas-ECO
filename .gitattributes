@@ -1,1 +1,5 @@
 * text=auto eol=lf
+*.epro2 binary
+*.mp4 binary
+*.png binary
+*.pdf binary

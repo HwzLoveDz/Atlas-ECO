@@ -19,3 +19,9 @@ runs/
 *.evar
 eprj3-intro.md
 *.epru
+!bench/AtlasBench.epro2
+!demo/candidate.epro2
+!demo/reject-extra.epro2
+!demo/reject-omission.epro2
+!demo/reject-same.epro2
+!demo/reject-swap.epro2

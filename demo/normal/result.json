@@ -1,0 +1,339 @@
+{
+  "plan": "aff8720848310b5051758cec432a5c40f4f17ed7d3d78fc6155232608bcd32cd",
+  "source": "be638566ddf4edb12e8d34054d41cf6b6f2d698ab710f7d3777c10d22b92dddd",
+  "status": "OFFLINE",
+  "errors": [],
+  "diff": {
+    "ok": true,
+    "passed": [
+      "R1.阻值标注@PCB",
+      "R2.阻值标注@PCB",
+      "R3.阻值标注@PCB",
+      "R4.阻值标注@PCB",
+      "R5.阻值标注@PCB",
+      "R6.阻值标注@PCB",
+      "R7.阻值标注@PCB",
+      "R8.阻值标注@PCB",
+      "R9.阻值标注@PCB",
+      "R10.阻值标注@PCB",
+      "R11.阻值标注@PCB"
+    ],
+    "missing": [],
+    "extra": [],
+    "records": 11,
+    "candidate": "4813b9dfc6eadc4d83b2a3f58f896d2026273c79fa9f7a95c0ca0401ccc97e5b"
+  },
+  "mutation": {
+    "ok": true,
+    "positives": 27,
+    "negatives": 1,
+    "falseNegatives": 0,
+    "falsePositives": 0,
+    "failed": [],
+    "trials": [
+      {
+        "name": "control",
+        "expected": true,
+        "accepted": true,
+        "diagnosed": true,
+        "missing": [],
+        "extra": []
+      },
+      {
+        "name": "omit R1.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true,
+        "missing": [
+          "R1.阻值标注@PCB"
+        ],
+        "extra": []
+      },
+      {
+        "name": "wrong R1.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true,
+        "missing": [
+          "R1.阻值标注@PCB"
+        ],
+        "extra": [
+          "R1 (attrs.阻值标注)"
+        ]
+      },
+      {
+        "name": "omit R2.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true,
+        "missing": [
+          "R2.阻值标注@PCB"
+        ],
+        "extra": []
+      },
+      {
+        "name": "wrong R2.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true,
+        "missing": [
+          "R2.阻值标注@PCB"
+        ],
+        "extra": [
+          "R2 (attrs.阻值标注)"
+        ]
+      },
+      {
+        "name": "omit R3.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true,
+        "missing": [
+          "R3.阻值标注@PCB"
+        ],
+        "extra": []
+      },
+      {
+        "name": "wrong R3.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true,
+        "missing": [
+          "R3.阻值标注@PCB"
+        ],
+        "extra": [
+          "R3 (attrs.阻值标注)"
+        ]
+      },
+      {
+        "name": "omit R4.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true,
+        "missing": [
+          "R4.阻值标注@PCB"
+        ],
+        "extra": []
+      },
+      {
+        "name": "wrong R4.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true,
+        "missing": [
+          "R4.阻值标注@PCB"
+        ],
+        "extra": [
+          "R4 (attrs.阻值标注)"
+        ]
+      },
+      {
+        "name": "omit R5.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true,
+        "missing": [
+          "R5.阻值标注@PCB"
+        ],
+        "extra": []
+      },
+      {
+        "name": "wrong R5.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true,
+        "missing": [
+          "R5.阻值标注@PCB"
+        ],
+        "extra": [
+          "R5 (attrs.阻值标注)"
+        ]
+      },
+      {
+        "name": "omit R6.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true,
+        "missing": [
+          "R6.阻值标注@PCB"
+        ],
+        "extra": []
+      },
+      {
+        "name": "wrong R6.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true,
+        "missing": [
+          "R6.阻值标注@PCB"
+        ],
+        "extra": [
+          "R6 (attrs.阻值标注)"
+        ]
+      },
+      {
+        "name": "omit R7.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true,
+        "missing": [
+          "R7.阻值标注@PCB"
+        ],
+        "extra": []
+      },
+      {
+        "name": "wrong R7.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true,
+        "missing": [
+          "R7.阻值标注@PCB"
+        ],
+        "extra": [
+          "R7 (attrs.阻值标注)"
+        ]
+      },
+      {
+        "name": "omit R8.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true,
+        "missing": [
+          "R8.阻值标注@PCB"
+        ],
+        "extra": []
+      },
+      {
+        "name": "wrong R8.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true,
+        "missing": [
+          "R8.阻值标注@PCB"
+        ],
+        "extra": [
+          "R8 (attrs.阻值标注)"
+        ]
+      },
+      {
+        "name": "omit R9.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true,
+        "missing": [
+          "R9.阻值标注@PCB"
+        ],
+        "extra": []
+      },
+      {
+        "name": "wrong R9.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true,
+        "missing": [
+          "R9.阻值标注@PCB"
+        ],
+        "extra": [
+          "R9 (attrs.阻值标注)"
+        ]
+      },
+      {
+        "name": "omit R10.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true,
+        "missing": [
+          "R10.阻值标注@PCB"
+        ],
+        "extra": []
+      },
+      {
+        "name": "wrong R10.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true,
+        "missing": [
+          "R10.阻值标注@PCB"
+        ],
+        "extra": [
+          "R10 (attrs.阻值标注)"
+        ]
+      },
+      {
+        "name": "omit R11.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true,
+        "missing": [
+          "R11.阻值标注@PCB"
+        ],
+        "extra": []
+      },
+      {
+        "name": "wrong R11.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true,
+        "missing": [
+          "R11.阻值标注@PCB"
+        ],
+        "extra": [
+          "R11 (attrs.阻值标注)"
+        ]
+      },
+      {
+        "name": "refresh Q1",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true,
+        "missing": [],
+        "extra": [
+          "Q1.Footprint (value)"
+        ]
+      },
+      {
+        "name": "same-count Q1",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true,
+        "missing": [
+          "R1.阻值标注@PCB"
+        ],
+        "extra": [
+          "Q1.Footprint (value)"
+        ]
+      },
+      {
+        "name": "swap Q1 1/2",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true,
+        "missing": [],
+        "extra": [
+          "FOOTPRINT/6a0c18083072f483/PAD/e1 pin 1 (centerY)",
+          "FOOTPRINT/6a0c18083072f483/PAD/e2 pin 2 (centerY)"
+        ]
+      },
+      {
+        "name": "alter PAD_NET",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true,
+        "missing": [],
+        "extra": [
+          "PCB/7e0ef51c61e98612/PAD_NET/[\"PAD_NET\",\"7977f06599659c77\",\"1\",\"e1\"] (padNet)"
+        ]
+      },
+      {
+        "name": "alter LINE",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true,
+        "missing": [],
+        "extra": [
+          "PCB/7e0ef51c61e98612/LINE/45787c948b54659e (endX)"
+        ]
+      }
+    ]
+  }
+}
