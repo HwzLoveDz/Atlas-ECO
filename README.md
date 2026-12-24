@@ -10,6 +10,12 @@
 
 下载整个仓库并解压后，双击 demo/index.html 查看已生成的五组对照。网页直接读取随包数据，无需启动服务。GitHub 文件预览会显示 HTML 源码。
 
+## 参赛演示
+
+[演示视频 · 1 分 36 秒](contest/Media/Atlas-ECO.mp4) · [两页评审摘要](contest/Materials/Atlas-ECO.pdf) · [作品介绍与验收表](contest/Materials/entry.md) · [复现说明](contest/Materials/verify.md)
+
+完整下载后，打开 [contest/index.html](contest/index.html) 播放视频和切换案例。视频是 1080p 中文字幕版。00:47 展示两项错误如何抵消，01:06 展示编辑器重开结果，01:18 进入两套真实工程的对照。视频未公开发布，作品未投稿。
+
 ## 跟着视频跑一次
 
 下载并解压完整源码，进入含本文件的目录。安装 Python 3.11 或以上版本，以下命令只用标准库，不需要登录、联网、模型密钥或安装 EDA。Windows 若只有 py 启动器，可将 python 换成 py -3。每次重放使用新的输出目录。
