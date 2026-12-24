@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.local/
+*.epro2
+*.eprj3
+*.eprj
+*.zip
+.env*
+*.log
+runs/
