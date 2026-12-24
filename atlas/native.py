@@ -21,6 +21,31 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def project_files(index):
+    check(index.is_file() and not index.is_symlink(), "need regular project file")
+    if index.suffix.lower()==".epro2":
+        return [index]
+    root=index.parent
+    check(len(list(root.glob("*.eprj3")))==1,"ambiguous project folder")
+    paths=[index]
+    for directory in ("pcb","sch","panel"):
+        top=root/directory
+        check(not top.is_symlink(), "no linked EDA folders")
+        for path in sorted(top.rglob("*")):
+            check(not path.is_symlink(), "no linked project members")
+            if path.is_file():
+                paths.append(path)
+    check(len(paths)>1 and sum(p.stat().st_size for p in paths)<450_000_000,"missing or oversized native data")
+    return paths
+
+
+def input_digest(index):
+    if index.suffix.lower()==".epro2":
+        return digest(index)
+    return hashlib.sha256(json.dumps([(p.relative_to(index.parent).as_posix(),digest(p))
+        for p in project_files(index)]).encode()).hexdigest()
+
+
 class Bridge:
     def __init__(self, exe, root, out):
         self.exe, self.root, self.out = exe, root, out
@@ -228,8 +253,10 @@ def main():
     p.add_argument("--keep-local",action="store_true",help="retain the closed .eprj3 copy")
     args = p.parse_args()
     check(args.source.suffix.lower() in (".epro2",".eprj3"), "need .epro2 or closed .eprj3")
+    if args.source.suffix.lower()==".eprj3":
+        check(args.source.resolve().parent not in args.out.resolve().parents, "use a separate output directory")
+    before = input_digest(args.source)
     args.out.mkdir(parents=True, exist_ok=False)
-    before = digest(args.source)
     with tempfile.TemporaryDirectory(prefix="atlas-") as tmp:
         runner = Bridge(args.cli.resolve(), Path(tmp), args.out.resolve())
         runner.info["input"] = before
@@ -238,8 +265,12 @@ def main():
             if args.source.suffix.lower() == ".eprj3":
                 check(not any(Path(str(args.source)+x).exists() for x in ("-wal","-journal","-shm")),
                       "close the source before copying")
-                path = Path(tmp) / args.source.name
-                shutil.copyfile(args.source,path)
+                path = Path(tmp) / "offline" / args.source.stem / args.source.name
+                for member in project_files(args.source):
+                    dest = path.parent/member.relative_to(args.source.parent)
+                    dest.parent.mkdir(parents=True,exist_ok=True)
+                    shutil.copyfile(member,dest)
+                check(before==input_digest(path),"source changed during copy")
             else:
                 path = runner.import_copy(args.source)
             runner.verify(path, args.board)
@@ -250,14 +281,15 @@ def main():
                 isolated = path.parents[0]
                 copied = args.out / "project"
                 shutil.copytree(isolated,copied)
-                runner.info["local"]=dict(name=path.name, files=sum(x.is_file() for x in copied.rglob("*")))
+                runner.info["local"]=dict(name=path.name,digest=input_digest(copied/path.name), files=sum(x.is_file() for x in copied.rglob("*")))
             runner.info["finished"] = True
         except Exception as exc:
             runner.info["error"] = str(exc)
             raise
         finally:
-            runner.info["originalUnchanged"] = before == digest(args.source)
             runner.cleanup()
+            runner.info["originalUnchanged"] = before == input_digest(args.source)
+            runner.record()
             check(runner.info["originalUnchanged"], "source changed externally")
 
 

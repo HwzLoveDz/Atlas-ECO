@@ -55,15 +55,20 @@ def audit(args,b,plan):
 def main(argv=None):
     parser=argparse.ArgumentParser(prog="atlas")
     subs=parser.add_subparsers(dest="cmd", required=True)
-    for cmd in ["inspect","plan","eco","apply","audit"]:
+    for cmd in ["inspect","brief","plan","eco","apply","audit"]:
         p=subs.add_parser(cmd)
         if cmd!="eco":
             p.add_argument("source",type=Path)
-        if cmd=="inspect":
+        if cmd=="brief":
+            p.add_argument("--board",required=True)
+            p.add_argument("--request",required=True)
+            p.add_argument("--refs",nargs="+")
+        elif cmd=="inspect":
             p.add_argument("--board")
             p.add_argument("--refs",nargs="+")
         elif cmd=="plan":
             p.add_argument("intent",type=Path)
+            p.add_argument("--eco",type=Path,help="compare suggested ECO selections; never execute the CSV")
         else:
             p.add_argument("plan",type=Path)
             p.add_argument("--approve",required=True,help="exact SHA-256 kept by reviewer")
@@ -77,7 +82,10 @@ def main(argv=None):
         if cmd in ("plan","apply","audit"):
             p.add_argument("output",type=Path)
     args=parser.parse_args(argv)
-    if args.cmd=="inspect":
+    if args.cmd=="brief":
+        from .intake import brief
+        print(json.dumps(brief(Board(Archive(args.source),args.board),args.request,args.refs),ensure_ascii=False,indent=2))
+    elif args.cmd=="inspect":
         arc=Archive(args.source)
         result={"boards":arc.boards(),"source":arc.digest}
         if args.board:
@@ -93,7 +101,10 @@ def main(argv=None):
         old=history(args,b,plan)
         args.output.mkdir(parents=True,exist_ok=False)
         dump(args.output/"plan.json",plan)
-        write_html(args.output/"preview.html",b,plan,history=old)
+        selection=eco_diff(args.eco,plan) if args.eco else None
+        if selection:
+            dump(args.output/"selection.json",selection)
+        write_html(args.output/"preview.html",b,plan,history=old,eco=selection)
         print(args.output/"preview.html",token(plan))
         if plan["hazards"]:
             print("STOP",canonical(plan["hazards"]))

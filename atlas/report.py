@@ -80,7 +80,7 @@ def table(headers,lines):
                                           for row in lines)+'</tbody></table></div>'
 
 
-def write_html(path,b,plan,result=None,history=None):
+def write_html(path,b,plan,result=None,history=None,eco=None):
     data=result or {}
     mode=data.get("status","BLOCK" if plan["hazards"] else "PREVIEW")
     native=data.get("native") or {}
@@ -104,6 +104,10 @@ def write_html(path,b,plan,result=None,history=None):
                '<small>顶视投影 · 绿色为改动，橙色为保留。显示器件中心和直线段，非制造底图。</small></section>',
                f'<section><h2>02　{h(ref)} 封装核对</h2>',overlay(b,ref),
                '<small>同一封装局部坐标系 · 焊盘中心与近似外形。未套用板底镜像。</small></section></div>']
+    if eco:
+        sections+=['<section><h2>编辑器勾选清单 · 仅对照，不直接执行</h2>',
+                  '<p class="warning">'+h(f'共 {eco["checked"]} 项。越界 {", ".join(eco["extra"]) or "无"}。漏改 {", ".join(eco["missing"]) or "无"}。')+'</p>',
+                  '<p>仅下方明确列出的字段可进入副本。额外的封装刷新不在本次授权范围。</p></section>']
     if history:
         old,h_ref=history
         need(old.name==b.name and h_ref in plan["linked"],"history outside scope")

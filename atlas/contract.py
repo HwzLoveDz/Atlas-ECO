@@ -76,7 +76,7 @@ def compile_plan(b, intent):
                 add(p, field, value)
 
     for sub in intent.get("replace", []):
-        need(set(sub)=={"ref","from","to","package","approval","evidence"}, "bad replacement request")
+        need(set(sub)=={"ref","from","to","package","approval","evidence","device"}, "bad replacement request")
         ref, old, new = sub["ref"],sub["from"],sub["to"]
         need(ref not in scope and set(old)==set(new) and
              {"Supplier Part","Manufacturer Part"} <= set(new) <= BOM, "incomplete BOM substitution")
@@ -85,6 +85,27 @@ def compile_plan(b, intent):
         s,p = b.pair(ref)
         need(s.link("Device")==p.link("Device") and bool(s.link("Device")), "different device links")
         need(sub["package"] and sub["package"]==b.risk(ref)["source"], "package not as approved")
+        # Resolve an actual library device already present in this private project.
+        # A part-number override that silently leaves Device pointing at the old part is unsafe.
+        device_id=sub["device"]
+        device=b.arc.meta("DEVICE",device_id)
+        attrs=device.get("attributes",{})
+        prev=b.arc.meta("DEVICE",s.link("Device")).get("attributes",{})
+        need(device_id!=s.link("Device") and device.get("title") and prev, "no distinct candidate device")
+        need(attrs.get("Footprint")==sub["package"] and
+             attrs.get("Symbol")==s.link("Symbol") and attrs.get("Symbol"),"symbol or footprint differs")
+        need(all(attrs.get(f)==v for f,v in new.items()),"candidate device metadata mismatch")
+        for key in ("Value","Resistance","Capacitance","Inductance","Pin Count"):
+            existing=s.attributes.get(key,prev.get(key))
+            if existing or key in attrs:
+                need(existing and attrs.get(key)==existing,f"{ref} unequal {key}")
+        for key in BOM:
+            if key not in new:
+                need(prev.get(key)==attrs.get(key),f"{ref} unlisted device field {key}")
+        for item in (s,p):
+            add(item,"Device",device_id)
+            if "DeviceName" in item.attributes:
+                add(item,"DeviceName",canonical(dict(uuid=device_id,name=device["title"],source="")))
         for field, target in new.items():
             need(old[field] and s.attributes.get(field)==old[field], f"{ref} wrong source for {field}")
             for item in (s,p):

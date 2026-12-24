@@ -1,0 +1,413 @@
+{
+  "pocket": {
+    "stats": {
+      "board": "FOC_Pocket2",
+      "pages": 8,
+      "components": 81,
+      "lines": 735,
+      "vias": 155,
+      "padNets": 286
+    },
+    "source": "417f5944878c7f8e36f57429a85b261de20edb1d12275d4f575ccb7b9446c2b8",
+    "plan": "daabb3243fd1449c7a57eb179a47c6c6843c451fa355f0384909a489862d953a",
+    "candidate": "2262fba2a861dd2b3ebc0aa3b4cc37997d3ee59f4627c0a202009796a9e7613b",
+    "expectedFields": 11,
+    "observedFields": [
+      "R11.阻值标注@PCB",
+      "R13.阻值标注@PCB",
+      "R14.阻值标注@PCB",
+      "R15.阻值标注@PCB",
+      "R16.阻值标注@PCB",
+      "R17.阻值标注@PCB",
+      "R19.阻值标注@PCB",
+      "R22.阻值标注@PCB",
+      "R23.阻值标注@PCB",
+      "Y1.频率标注@PCB",
+      "J6.Datasheet@PCB"
+    ],
+    "native": {
+      "ok": true,
+      "clean": true,
+      "version": "JLCEDA Pro 4.1.126.e878aa07",
+      "before": {
+        "erc": true,
+        "drc": false,
+        "ratlines": 0,
+        "ercRules": [],
+        "drcRules": [
+          "Netlist Error"
+        ]
+      },
+      "after": {
+        "erc": true,
+        "drc": true,
+        "ratlines": 0,
+        "ercRules": [],
+        "drcRules": []
+      },
+      "schematicPins": 294,
+      "stable": true,
+      "resolved": 1,
+      "protectedPins": 169,
+      "documents": 362,
+      "records": 35533
+    },
+    "rawChangedRecords": 11,
+    "nativeChangedRecords": 11,
+    "falsePositives": 0,
+    "falseNegatives": 0,
+    "cases": [
+      {
+        "name": "control",
+        "expected": true,
+        "accepted": true,
+        "diagnosed": true
+      },
+      {
+        "name": "omit R11.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "wrong R11.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "omit R13.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "wrong R13.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "omit R14.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "wrong R14.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "omit R15.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "wrong R15.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "omit R16.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "wrong R16.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "omit R17.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "wrong R17.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "omit R19.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "wrong R19.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "omit R22.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "wrong R22.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "omit R23.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "wrong R23.阻值标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "omit Y1.频率标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "wrong Y1.频率标注@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "omit J6.Datasheet@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "wrong J6.Datasheet@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "refresh Q1",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "same-count Q1",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "swap Q1 1/2",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "alter PAD_NET",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "alter LINE",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "alter VIA",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      }
+    ],
+    "eco": {
+      "start": {
+        "checked": 12,
+        "missing": [],
+        "extra": [
+          "Q1:封装"
+        ],
+        "unchecked": [],
+        "ok": false
+      },
+      "applied": {
+        "checked": 11,
+        "missing": [],
+        "extra": [],
+        "unchecked": [
+          "Q1:封装"
+        ],
+        "ok": true
+      }
+    },
+    "historicalMm": {
+      "1": 0.999999,
+      "2": 0.999999
+    }
+  },
+  "asm": {
+    "stats": {
+      "board": "B2-6L-R3",
+      "pages": 14,
+      "components": 154,
+      "lines": 1202,
+      "vias": 490,
+      "padNets": 733
+    },
+    "source": "f793618dc97141d126e2d4f429670dcfe5ac71d3bcb9d9437c39045d027895cf",
+    "plan": "15a1bb06948e2a315346388f150a1a438ab0fefbfa2a02d5f75256a7bd41093b",
+    "candidate": "de7105af87c27f92f3b111c6c947559f6878ccb343426c806a71c047565e7dff",
+    "expectedFields": 4,
+    "observedFields": [
+      "C106.Supplier Part@PCB",
+      "C106.Manufacturer Part@PCB",
+      "C305.Supplier Part@PCB",
+      "C305.Manufacturer Part@PCB"
+    ],
+    "native": {
+      "ok": true,
+      "clean": false,
+      "version": "JLCEDA Pro 4.1.126.e878aa07",
+      "before": {
+        "erc": false,
+        "drc": true,
+        "ratlines": 0,
+        "ercRules": [
+          {
+            "rule": "ATTRMATCHCODE",
+            "severity": "warn",
+            "objects": 12
+          }
+        ],
+        "drcRules": []
+      },
+      "after": {
+        "erc": false,
+        "drc": true,
+        "ratlines": 0,
+        "ercRules": [
+          {
+            "rule": "ATTRMATCHCODE",
+            "severity": "warn",
+            "objects": 12
+          }
+        ],
+        "drcRules": []
+      },
+      "schematicPins": 772,
+      "stable": true,
+      "resolved": 0,
+      "protectedPins": 382,
+      "documents": 517,
+      "records": 73670
+    },
+    "rawChangedRecords": 2,
+    "nativeChangedRecords": 2,
+    "falsePositives": 0,
+    "falseNegatives": 0,
+    "cases": [
+      {
+        "name": "control",
+        "expected": true,
+        "accepted": true,
+        "diagnosed": true
+      },
+      {
+        "name": "omit C106.Supplier Part@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "wrong C106.Supplier Part@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "omit C106.Manufacturer Part@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "wrong C106.Manufacturer Part@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "omit C305.Supplier Part@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "wrong C305.Supplier Part@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "omit C305.Manufacturer Part@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "wrong C305.Manufacturer Part@PCB",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "refresh R1",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "same-count R1",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "swap R1 1/2",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "alter PAD_NET",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "alter LINE",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      },
+      {
+        "name": "alter VIA",
+        "expected": false,
+        "accepted": false,
+        "diagnosed": true
+      }
+    ]
+  }
+}
