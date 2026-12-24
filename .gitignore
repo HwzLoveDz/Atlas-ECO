@@ -12,3 +12,10 @@ dist/
 .env*
 *.log
 runs/
+*.epcb2
+*.esch2
+*.epan2
+*.ecfg
+*.evar
+eprj3-intro.md
+*.epru

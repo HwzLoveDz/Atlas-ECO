@@ -1,0 +1,4 @@
+interface:
+  display_name: "Atlas ECO"
+  short_description: "按自然语言要求预览并复验嘉立创 EDA 改版，定位漏改和越界。"
+  default_prompt: "用 $atlas-eco 对照本地工程和需求，给我看改版范围和未授权的联动风险。"
