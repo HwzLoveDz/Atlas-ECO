@@ -1,24 +1,32 @@
 # Atlas ECO | JLC EDA 智能改版验收 Agent
 
+<img src="contest/Media/mondraker.png" width="40" alt="" align="middle"> **mondraker**
+
 #嘉立创EDA AI生态热身赛
 
-**只让 AI 同步 11 个字段。结果也改了 11 条，为什么还要拦？**
+**我只想把 11 项器件资料同步到 PCB，更新列表怎么勾了 12 项？**
 
-在这块示例板上，漏掉 R1 的阻值标注，再把 Q1 的三焊盘封装换成两个，数量刚好抵消。Atlas ECO 把一句改版要求变成逐对象的验收规则，写入副本之后，独立读回哪些字段改对了、哪个封装越界了。验收报告把两处问题分别指出来。
+调试 FOC Pocket2 时，我发现 USB 能收发数据，插入检测脚却一直是高电平。对照原厂手册才看出来，数字三极管 Q1 的 1、2 脚画反了。我先在 PCB 上调正脚位，又照着改好的焊盘新建了 R2 封装。
+
+后来同步资料，嘉立创 EDA 顺带勾选了把 Q1 换成 R2 的操作。新封装的脚位已经改对了，可我这次只想同步资料。要是把这件事交给 AI，我怎么知道它有没有多动一处，或漏掉一项？
+
+我做了 Atlas ECO。改之前，它按器件和字段列出计划，标明要保留的封装、布局和走线。确认后只写工程副本，再独立读回实际改动，逐项核对。还可以故意漏改一项、交换两个焊盘，检查验收规则能否发现问题。
+
+## 参赛演示 · FOC Pocket2
+
+[演示视频 · 3 分 08 秒](contest/Media/Atlas-ECO.mp4) · [分章播放](contest/index.html) · [评审摘要](contest/Materials/Atlas-ECO.pdf) · [作品介绍与验收表](contest/Materials/entry.md) · [复现说明](contest/Materials/verify.md)
+
+视频用当时保存的工程和更新清单演示。02:06 看 9 项电阻标注、Y1 频率和 J6 数据手册，02:37 看 Atlas 如何标出多勾的 Q1。我先取消这一项，同步 11 项资料，确认后再单独更新 Q1。02:54 看保存重开结果。单独更新 Q1 前后，286 个 PCB 焊盘的网络全部一致，剩余更新项为 0。这里核对的是设计文件，首版样板尚无返修后复测记录。
+
+[原始请求](examples/pocket.json) 和 [核验摘要](examples/observed.json) 可直接查阅。两套真实工程只提供摘要。下载整个仓库并解压后，用浏览器打开 `contest/index.html` 看视频，打开 `demo/index.html` 操作下方的独立教学板。GitHub 文件预览会显示 HTML 源码。
+
+## 用 AtlasBench 复现五组对照
 
 [五组交互对照](demo/index.html) · [原生核验报告](demo/native/report.html) · [改动范围](demo/plan/preview.html)
 
-下载整个仓库并解压后，双击 demo/index.html 查看已生成的五组对照。网页直接读取随包数据，无需启动服务。GitHub 文件预览会显示 HTML 源码。
+教学板上有 11 项电阻标注。试着漏掉 R1，再多改 Q1 的封装，总数仍是 11。报告会把漏改和越界分别列出来。
 
-## 参赛演示
-
-[演示视频 · 1 分 36 秒](contest/Media/Atlas-ECO.mp4) · [两页评审摘要](contest/Materials/Atlas-ECO.pdf) · [作品介绍与验收表](contest/Materials/entry.md) · [复现说明](contest/Materials/verify.md)
-
-完整下载后，打开 [contest/index.html](contest/index.html) 播放视频和切换案例。视频是 1080p 普通话配音版，带中文字幕。00:47 展示两项错误如何抵消，01:06 展示编辑器重开结果，01:18 进入两套真实工程的对照。视频未公开发布，作品未投稿。
-
-## 跟着视频跑一次
-
-下载并解压完整源码，进入含本文件的目录。安装 Python 3.11 或以上版本，以下命令只用标准库，不需要登录、联网、模型密钥或安装 EDA。Windows 若只有 py 启动器，可将 python 换成 py -3。每次重放使用新的输出目录。
+进入含本文件的目录。安装 Python 3.11 或以上版本，以下命令只用标准库，不需要登录、联网、模型密钥或安装 EDA。Windows 若只有 py 启动器，可将 python 换成 py -3。每次重放使用新的输出目录。
 
 ```sh
 python -m bench.replay runs/demo
@@ -34,11 +42,11 @@ python -m bench.replay runs/demo
 | 等数替换 | reject-same.epro2 | 11 条，缺 R1 同时多改 Q1，BLOCK |
 | 交换焊盘 | reject-swap.epro2 | 13 条，Q1 封装名称相同，1、2 脚各偏移 2.54 mm，BLOCK |
 
-[原始教学工程](bench/AtlasBench.epro2) 由 [生成器](bench/build.py) 独立创建。板上是串联的 R1–R11 与三端测试件 Q1，12 个网络、25 个焊盘、20 段走线，不含真实客户图纸。Q1 是模拟历史封装冲突的自建测试件，不是可采购器件。工程用于学习验收，禁止用故障副本生产。在嘉立创 EDA 专业版导入原始工程和正常副本时请分开导入到本地空目录，避免同名覆盖。
+[原始教学工程](bench/AtlasBench.epro2) 由 [生成器](bench/build.py) 独立创建。板上是串联的 R1–R11 与三端测试件 Q1，12 个网络、25 个焊盘、20 段走线，不含真实客户图纸。Q1 为自建测试件，用来模拟同名封装的脚位冲突。工程用于学习验收，禁止用故障副本生产。在嘉立创 EDA 专业版导入原始工程和正常副本时请分开导入到本地空目录，避免同名覆盖。
 
 ### 规则和原生结果怎么来的
 
-1. Codex / GPT-6 在对话中把需求整理成 [意图](bench/intent.json)。重放复用已保存的意图，程序查询工程取值，按唯一 ID 核对实例。只有与 [预先核对的计划](bench/approved.json) 摘要一致的教学工程能自动执行。对用户工程应单独完成审核。
+1. 在 Codex 中，OpenAI GPT-6 把需求整理成 [意图](bench/intent.json)。重放复用已保存的意图，程序查询工程取值，按唯一 ID 核对实例。只有与 [预先核对的计划](bench/approved.json) 摘要一致的教学工程能自动执行。对用户工程应单独完成审核。
 2. 核对器从归档重新读取结果，分别写出上表的五份副本，并在正常组上做 27 个离线反例测试。它们和四份错误工程有重合，不能相加为独立样本数。
 3. [原生复验摘要](bench/recorded.json) 来自 JLCEDA Pro 4.1.126.e878aa07 的两次独立导入、保存、关闭和重开。正常改版消除 1 组网表差异，ERC 和 DRC 均通过，飞线 0，25/25 引脚网络对应。离线重跑只读取匹配的历史摘要，未附本次原生证据时不能得到原生 PASS。
 
@@ -61,7 +69,7 @@ python -m unittest discover -v
 python -m examples.demo runs/unit
 ```
 
-打开 `runs/unit/normal/report.html`。演示器只会自动批准自己刚生成的合成数据，无法传入真实板。以下路径均相对 `runs/unit/`。
+预期 17 项单元测试全部通过，演示器输出 `OK · synthetic local regression`。打开 `runs/unit/normal/report.html`。演示器只会自动批准自己刚生成的合成数据，无法传入真实板。以下路径均相对 `runs/unit/`。
 
 | 输入与动作 | 预期 | 复核入口 |
 |---|---|---|
@@ -90,7 +98,9 @@ python -m examples.demo runs/unit
 
 ## 真实工程实测
 
-输入由当前 Codex 宿主（GPT-6，未取得更细的模型快照号）根据立项案例和两板实例提出。归一化请求和模型给出的逐组意图见 [Pocket2](examples/pocket.json) 和 [ASM2464](examples/asm.json)。[自测记录](examples/observed.json) 含输入/计划/副本摘要、每个反例的预期和实测。模型解释发生在交互宿主中，命令行重放已保存的决策，无需 API Key。运行不上传板图。
+模型厂商为 OpenAI，记录的模型及版本为 GPT-6，运行宿主为 Codex。实测记录未提供更细的快照号。模型在对话中根据工程资料解释请求，形成 [Pocket2](examples/pocket.json) 和 [ASM2464](examples/asm.json) 的逐组意图。离线命令读取已保存的意图，无需调用模型或上传板图。[核验摘要](examples/observed.json) 保留输入、计划、副本的摘要值以及各反例的预期和实测结果。
+
+下表按原理图引脚统计网络。视频结尾的 286 个焊盘取自单独更新 Q1 前后的 PCB，统计对象不同。
 
 | JLCEDA Pro 4.1.126.e878aa07 | Pocket2 主板 | ASM2464 B2-6L-R3 |
 |---|---:|---:|
@@ -105,7 +115,11 @@ python -m examples.demo runs/unit
 | 注入错误拦截 | 28 / 28 | 14 / 14 |
 | 状态 | PASS | REVIEW |
 
-在这 42 个故障样本中漏报 0，两组正常字段对照中误报 0。样本仅覆盖两板和上述改版范围。反例由独立比较器在隔离记录上注入，原生 ERC/DRC 针对改前、改后工程。Pocket2 另用实存的 12 项、取消 Q1 后的 11 项历史清单对照，并写出两份错误工程重新读取。历史 Q1 的脚 1、2 各偏移 0.999999 mm。实际同步使用随后已经修正 Q1 的基线，不能据此声称本次属性写入修复过焊盘。J6 同步原图的 Datasheet 文本，不判定链接型号。ASM2464 是显式补齐 C106、C305 的 Supplier Part 和 Manufacturer Part，未换型号。兼容换料用合成库验证，未实装替换元件。
+在这 42 个故障样本中漏报 0，两组正常字段对照中误报 0。样本仅覆盖两板和上述改版范围。独立比较器在隔离记录上注入反例，编辑器对改前、改后的工程执行 ERC 和 DRC。
+
+Pocket2 另用两份历史清单核对默认勾选的 12 项和取消 Q1 后的 11 项。旧库与已调正的板上封装同名，1、2 脚各偏移约 1 mm。表中的资料同步测试从已调正脚位的工程开始，保留了焊盘位置。J6 只同步原图的 Datasheet 文本，链接指向的型号需另行核实。
+
+ASM2464 补齐了 C106、C305 的 Supplier Part 和 Manufacturer Part，保留原型号。兼容换料用合成库验证，尚未实装替换元件。
 
 ## 实际使用
 

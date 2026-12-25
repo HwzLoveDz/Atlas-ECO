@@ -1,20 +1,234 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Atlas ECO · 参赛审阅</title>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas ECO · 我给自己的 PCB 设计做了一个 AI 审查员</title>
+<link rel="icon" href="Media/mondraker.png">
 <style>
-*{box-sizing:border-box}html{background:#08111a;color:#eff7ff;font:16px/1.7 "Microsoft YaHei",sans-serif;scroll-behavior:smooth}body{margin:0}a{color:#79ebc9;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:#fff}main{max-width:1280px;width:92%;margin:auto}header,.top,.nav,.links{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header{padding:20px 0;border-bottom:1px solid #263745;color:#9db5c3}header b{letter-spacing:1px;color:#a5f2df;font:700 20px Consolas}header span{font-size:14px}em{font-style:normal;color:#75eac8}h1,h2,h3,p{margin:0}h1{font-size:clamp(38px,4.1vw,68px);line-height:1.22;letter-spacing:-1.6px;margin:15px 0 16px}h2{font-size:27px;margin:0 0 8px}h3{font-size:19px;margin:0 0 6px}small{font:15px/1.6 Consolas,'Microsoft YaHei';letter-spacing:.5px;color:#92b9ce}.hero{display:grid;grid-template-columns:.92fr 1.5fr;gap:4%;align-items:center;margin:40px 0 36px}.hero p{max-width:29em;font-size:17px;color:#b8ccd9}video{display:block;width:100%;border-radius:12px;outline:1px solid #304355;background:#071019;aspect-ratio:16/9}.nav{justify-content:flex-start;margin:23px 0 6px}.nav a,.call{display:inline-block;background:#69e5bf;color:#082018;padding:9px 15px;border-radius:7px;font-weight:700;text-decoration:none}.nav a:nth-child(2){color:#e8f2fc;background:#1a2d3d}.nav a:hover,.call:hover{color:#061b21;background:white}.chap{display:flex;gap:12px;flex-wrap:wrap;margin-top:13px}button{border:0;background:none;cursor:pointer;color:#a9cbd9;padding:3px 1px;font:14px 'Microsoft YaHei'}button:hover{color:white;text-decoration:underline}button b{color:#6ce5c1;font:15px Consolas}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);border-radius:14px;border:1px solid #2c4052;background:#10202e;overflow:hidden}.cards>div{padding:19px 25px}.cards>div+div{border-left:1px solid #2c4052}.cards strong{font:700 35px Consolas;color:#79e5c5;display:block;margin:5px 0}.cards p{color:#b8c9d8;font-size:15px}.cards .warn{color:#ffbc8b}section{padding:35px 0;border-bottom:1px solid #253644}section p,.muted{color:#a6bdca}.links{justify-content:flex-start;gap:22px;margin-top:14px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}article{padding:21px 24px;background:#0e1b27;border:1px solid #22394a;border-radius:11px;min-width:0}code{background:#09121b;border:1px solid #203448;padding:9px 12px;border-radius:7px;color:#a1e7da;display:block;font:16px/1.55 Consolas;overflow-wrap:anywhere;margin:15px 0}.mono{color:#7ee5c6;font:16px Consolas;letter-spacing:2px}footer{padding:24px 0 47px;font-size:14px;color:#9eb3c3}#review{scroll-margin-top:16px}
-@media(max-width:920px){.hero,.cols,.cards{grid-template-columns:1fr;gap:18px}.cards{gap:0}.cards>div+div{border:0;border-top:1px solid #2c4052}.hero{margin-top:24px}.hero p{max-width:none}header b{font-size:18px}.links{gap:17px}.chap{gap:9px}h1 br{display:none}}
+:root{color-scheme:dark;--night:#081119;--ink:#e9f1f8;--mint:#70ebc2;--line:#253947;--soft:#a5b7c8;--panel:#0e1c27;--gold:#ffbf73;--mono:Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--night);font:15px/1.6 "HarmonyOS Sans SC","Microsoft YaHei","PingFang SC",sans-serif}
+main{width:min(94%,1580px);margin:auto;padding:16px 0 42px}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--mint)}
+button,select{font:inherit;color:inherit;cursor:pointer;background:transparent;border:0;padding:0;border-radius:6px}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+button:hover{background:#192e3d}
+button[aria-current=true]{background:#133932;color:var(--mint)}
+button[aria-current=true] time{color:inherit}
+header,nav,.title,.head,.tools,.links,.steps,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--line);padding-bottom:13px}
+.brand{font:700 20px/1.4 var(--mono);white-space:nowrap;letter-spacing:.05em}
+.brand b{color:var(--mint)}
+.brand small{color:var(--soft);font-size:13px;font-weight:400;letter-spacing:.03em;padding-left:17px;margin-left:18px;border-left:1px solid var(--line)}
+nav{color:#bdd0de;gap:20px;font-size:14px}
+nav a:first-child{color:var(--mint)}
+.title{margin:22px 0 17px;gap:9px}
+h1{line-height:1.32;font-size:clamp(21px,2.2vw,34px);letter-spacing:.01em}
+h2,summary{font-size:16px;font-weight:600}
+time,.clock,.meta{font:14px/1.35 var(--mono);color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.meta{font-size:13px;line-height:1.7}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,25%,375px);align-items:stretch;gap:18px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#071018;border-radius:10px;box-shadow:0 0 0 1px var(--line);scroll-margin-top:8px;align-self:start}
+aside{position:relative;border:1px solid var(--line);border-radius:10px;background:var(--panel);min-height:370px}
+.wrap{position:absolute;inset:0;display:flex;flex-direction:column;padding:6px 11px 11px}
+.head{border-bottom:1px solid var(--line);margin:0 4px 8px}
+.tabs{display:flex;gap:15px}
+.tabs button{font-size:16px;font-weight:bold;border-radius:0;padding:10px 2px 8px;color:var(--soft);border-bottom:2px solid transparent}
+.tabs button[aria-selected=true]{border-color:var(--mint);color:var(--mint)}
+.clock{font-size:13px}
+#now{color:var(--mint)}
+.panel{min-height:0;overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:#38515e transparent;overscroll-behavior:contain}
+#chapters:not([hidden]){display:flex;flex-direction:column}
+.chapter,.cue{display:flex;width:100%;align-items:center;text-align:left;line-height:1.58;font-size:14px;padding:8px 10px;gap:14px}
+.chapter{flex:1;padding:5px 8px;min-height:32px}
+.chapter span{flex:1}
+.chapter i{width:6px;height:6px;border-radius:100%}
+.chapter[aria-current=true] i{background:var(--mint)}
+.cue{align-items:baseline;padding:7px 8px;gap:12px}
+.cue span{overflow-wrap:anywhere}
+.cue time{font-size:13px}
+h3{color:var(--soft);font-size:12px;font-weight:600;border-top:1px solid var(--line);padding:10px 8px 6px;margin-top:10px}
+h3:first-child{border:none;margin-top:0}
+.tools{margin:8px 4px 0;padding-top:10px;border-top:1px solid var(--line);gap:10px;font-size:13px;color:var(--soft)}
+select{background:#162936;border:1px solid #304452;padding:6px 5px;color:var(--ink)}
+#demo{flex:1;padding:7px 8px;background:#193d37;color:var(--mint);font-weight:bold;font-size:14px}
+#demo:hover{background:#205647}
+.links{justify-content:flex-start;gap:8px;margin-top:15px}
+.links h2{font-size:14px;margin-right:8px}
+.listen{padding:6px 12px;display:flex;align-items:center;gap:9px;font-size:14px;border:1px solid #2e444e}
+.listen time{color:var(--mint);font-size:13px}
+.steps{margin:24px 0 11px;gap:4px}
+.steps p,footer,.note{font-size:13px;color:var(--soft)}
+.marks{display:grid;grid-template-columns:repeat(8,1fr);gap:9px}
+.mark{display:flex;text-align:left;align-items:flex-start;flex-direction:column;gap:4px;border:1px solid var(--line);padding:10px 12px;font-size:14px;border-radius:8px}
+.mark time{color:var(--mint)}
+details{border-block:1px solid var(--line);margin-top:20px;padding:12px 0}
+summary{cursor:pointer;font-size:15px}
+.note{margin-top:13px;line-height:1.85}
+.tablewrap{overflow:auto;max-width:100%;margin-block:12px 3px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--soft)}
+td:nth-child(3){font-family:var(--mono)}
+.q{color:var(--gold);background:#332721}
+footer{padding-top:14px;gap:6px}
+#err:not(:empty){color:var(--gold);padding-top:15px}
+@media(min-width:1370px){.chapter,.cue{font-size:15px}.wrap{padding:9px 14px 14px}.chapter{padding:8px 10px}.chapter time{font-size:15px}}
+@media(max-width:1220px){.marks{grid-template-columns:repeat(4,1fr)}.links{gap:7px}.listen{padding:6px 9px}.stage{gap:12px}}
+@media(max-width:1045px){.stage{grid-template-columns:1fr}.wrap{position:static}aside{min-height:0}#chapters:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:3px}#script{max-height:290px;flex:auto}.chapter{padding:7px 9px}.tools{justify-content:flex-start}#demo{max-width:220px}video{max-height:68vh;object-fit:contain}}
+@media(max-width:710px){main{padding-top:12px}.brand{font-size:18px}.brand small{font-size:12px;margin-left:13px;padding-left:12px}nav{font-size:13px;gap:14px}.title{margin:14px 0}.meta{font-size:12px}.stage{gap:9px}.tabs button{font-size:15px}.links h2{width:100%}#chapters:not([hidden]){display:flex;gap:0}.chapter{padding:6px 9px}.marks{grid-template-columns:repeat(2,1fr)}.mark{flex-direction:row;align-items:center;gap:9px;padding:9px 8px;font-size:13px}.mark time{font-size:12px}.links{gap:6px}.listen{font-size:13px}.links time{font-size:12px}.wrap{padding:4px 9px 9px}.steps{margin-top:17px}.meta{white-space:normal}header{gap:7px}#script{max-height:32vh}}
+h1{overflow-wrap:anywhere;text-wrap:balance}
+.chapter{gap:10px;position:relative;padding-right:17px}
+.chapter span{text-wrap:balance}
+.chapter i{position:absolute;right:6px;top:calc(50% - 3px)}
+@media(min-width:1370px) and (max-width:1510px){.chapter{font-size:14px}}
+@media(max-width:418px){h1{max-width:13em}}
+
+.brand{display:flex;align-items:center;gap:11px}
+.brand img{border-radius:9px}
+.brand small{margin-left:5px;font-family:"HarmonyOS Sans SC","Microsoft YaHei",sans-serif}
+.links{gap:22px;color:var(--soft);font-size:13px}
+.links a:first-child{color:var(--mint)}
+section{margin-top:31px;padding-top:25px;border-top:1px solid var(--line);scroll-margin-top:10px}
+section h2{font-size:clamp(20px,2.4vw,26px);font-weight:700;line-height:1.44;margin:6px 0 10px;text-wrap:balance}
+section .intro{max-width:61em;color:#c1d0d9;line-height:1.86}
+section p a,.ref a{color:var(--mint);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#397662}
+section p a:hover,.ref a:hover{color:white}
+.kicker{color:var(--mint);font:600 13px var(--mono);letter-spacing:.06em}
+.try{margin-top:18px;background:#10212b;display:flex;align-items:center;gap:16px 28px;border-radius:10px;padding:20px 24px;flex-wrap:wrap}
+.try label{font-weight:bold;cursor:pointer;display:flex;gap:14px;align-items:center}
+.try input{width:20px;height:20px;accent-color:var(--mint);margin:0;cursor:pointer}
+.try output{color:var(--gold);font-weight:600;font-size:17px}
+.try input:focus-visible{outline:2px solid white;outline-offset:3px}
+.try:has(input:not(:checked)) output{color:var(--mint)}
+#footpath{font:14px/1.6 var(--mono);color:var(--soft);overflow-wrap:anywhere}
+#verdict{margin-left:auto}
+details{margin-top:10px;border-top:none}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:20px 0}
+.rgrid h3{border:0;font-size:17px;color:var(--ink);padding:0 0 9px}
+.rgrid p{color:#c1d0d9;line-height:1.8;font-size:14px}
+.rgrid a{white-space:nowrap}
+pre{padding:15px 20px;background:#122832;color:var(--mint);white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:16px/1.65 var(--mono);border-left:3px solid #459282}
+footer{margin-top:25px;border-top:1px solid var(--line)}
+@media(max-width:710px){.brand small{font-size:11px;padding-left:9px;margin-left:0;white-space:normal}.brand img{width:34px;height:34px}.links{gap:9px 16px}.try{gap:8px;padding:16px}.try output{font-size:15px}#verdict{margin-left:0;width:100%}.rgrid{grid-template-columns:1fr;gap:15px}nav{gap:9px 14px}pre{font-size:14px;padding:12px}footer{font-size:12px}.meta{white-space:normal}section .intro{font-size:14px}}
 </style>
-<main><header><b>◇ ATLAS ECO</b><span>私有审阅　 /　 GitHub 私有　 /　 尚未投稿</span></header>
-<div class="hero"><div><small>JLC EDA　 /　 智能改版验收</small><h1>改了 <em>11</em> 条，<br>为什么还要拦？</h1><p>漏改 R1，多改 Q1，两个错误刚好抵消。<br>切换「正常同步」和「等数替换」，看右侧命中数。</p><div class="nav"><a href="../demo/index.html">打开五组对照 ↗</a><a href="Materials/entry.html">看参赛文案</a></div></div>
-<div><video id="film" controls preload="metadata" playsinline poster="Media/cover.png" src="Media/Atlas-ECO.mp4">请用本地播放器打开 MP4。</video>
-<div class="chap"><button data-t="17"><b>00:17</b> 运行</button><button data-t="31.44"><b>00:31</b> 对照</button><button data-t="47.28"><b>00:47</b> 等数替换</button><button data-t="64.52"><b>01:05</b> 原生复验</button><button data-t="77.84"><b>01:18</b> 两板案例</button></div></div></div>
-<div class="cards"><div><small>ATLASBENCH　 /　 原生复验</small><strong>25 / 25</strong><p>引脚与焊盘网络一致。<br>改后 ERC、DRC 通过，飞线 0。</p></div><div><small>POCKET2 + ASM2464　 /　 离线注入</small><strong>42 / 42</strong><p>两板分别拦截 28、14 个故障样本。<br>两组正常字段都匹配。</p></div><div><small>ASM2464　 /　 保留的警告</small><strong class="warn">REVIEW</strong><p>原有属性警告涉及 12 个对象。<br>改版前后相同，仍需复核。</p></div></div>
-<section id="review"><div class="top"><h2>先看这三份证据</h2><a href="Materials/Atlas-ECO.pdf">查看两页评审摘要 ↗</a></div>
-<p>演示板和真实板的证据分开保存。下列报告只涉及从零创建的教学工程，都可在本地查看。</p>
-<div class="links"><a href="../demo/plan/preview.html">① 核对允许改的 11 项</a><a href="../demo/same/report.html">② 看 R1、Q1 如何被拦截</a><a href="../demo/native/report.html">③ 看正常副本原生报告</a></div></section>
-<section class="cols"><article><h3>复现工程</h3><p>下载整个仓库，解压后进入含 README 的目录。用 Python 3.11+ 运行以下命令，打开新生成的 runs/demo/index.html。</p><code>python -m bench.replay runs/demo</code>
-<div class="links"><a href="../demo/index.html">交互报告</a><a href="../bench/AtlasBench.epro2">原始工程</a><a href="../demo/candidate.epro2">正常副本</a><a href="../README.md">中文说明</a></div></article>
-<article><h3>视频与参赛材料</h3><p>1 分 36 秒，1080p。普通话男声讲解，配中文字幕。跳到 00:47，看漏改的 R1 和多改的 Q1 怎么让总数回到 11 条。</p><div class="links"><a href="Media/Atlas-ECO.mp4">视频</a><a href="Media/cover.png">封面</a><a href="Media/Atlas-ECO.srt">字幕</a><a href="Media/script.md">分镜与旁白稿</a></div>
-<div class="links"><a href="Materials/entry.md">文案原稿</a><a href="Materials/checklist.md">发布前清单</a><a href="Materials/verify.md">完整复验说明</a></div></article></section>
-<footer>仅供私有审阅。两块真实 PCB 只收录核验摘要，没有放入原板、工程账户或原始运行日志。源文件和四份故障副本仅用于测试。</footer></main>
-<script>const v=document.getElementById('film');for(const x of document.querySelectorAll('button'))x.onclick=()=>{v.currentTime=Number(x.dataset.t);v.play().catch(()=>{})}</script></html>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><img src="Media/mondraker.png" width="40" height="40" alt="mondraker"><span>ATLAS <b>/ ECO</b></span><small>JLC EDA 智能改版验收 Agent</small></div>
+<nav aria-label="参赛资料"><a href="Materials/entry.html">作品介绍</a><a href="Materials/Atlas-ECO.pdf">评审 PDF</a><a href="#case">实板清单</a><a href="../demo/index.html">五组对照</a><a href="#run">复现说明</a></nav>
+</header>
+<div class="title"><h1>我给自己的 PCB 设计做了一个 AI 审查员</h1><span class="meta">V3.7　 /　 AI 合成旁白　 ·　 1080p　 ·　 03:08</span></div>
+<div class="stage">
+<video playsinline controls preload="metadata" poster="Media/cover.png" src="Media/Atlas-ECO.mp4" aria-label="Atlas ECO 完整视频，含中文字幕"></video>
+<aside aria-label="播放导航"><div class="wrap">
+<div class="head"><div role="tablist" class="tabs" aria-label="导航方式"><button type="button" id="tab-chapters" aria-selected="true" aria-controls="chapters" role="tab">章节</button><button type="button" id="tab-script" aria-selected="false" tabindex="-1" aria-controls="script" role="tab">逐句文稿</button></div><span class="clock"><span id="now">00:00</span> / 03:08</span></div>
+<div class="panel" id="chapters" role="tabpanel" aria-labelledby="tab-chapters"><button type="button" class="chapter" data-t="0.00000" ><time>00:00</time><span>USB 插了，检测怎么没反应？</span><i aria-hidden="true"></i></button><button type="button" class="chapter" data-t="17.93333" ><time>00:17</time><span>对照厂图，找出 Q1 的脚序问题</span><i aria-hidden="true"></i></button><button type="button" class="chapter" data-t="58.10000" ><time>00:58</time><span>改过的封装，怎么又出现在清单上？</span><i aria-hidden="true"></i></button><button type="button" class="chapter" data-t="91.20000" ><time>01:31</time><span>这一步交给 AI，谁来核对？</span><i aria-hidden="true"></i></button><button type="button" class="chapter" data-t="126.63333" ><time>02:06</time><span>用当时的 Pocket2 工程重放</span><i aria-hidden="true"></i></button><button type="button" class="chapter" data-t="157.66667" ><time>02:37</time><span>先同步 11 项，Q1 单独确认</span><i aria-hidden="true"></i></button><button type="button" class="chapter" data-t="174.06667" ><time>02:54</time><span>重开工程，核对焊盘与更新清单</span><i aria-hidden="true"></i></button></div>
+<div class="panel" id="script" role="tabpanel" aria-labelledby="tab-script" hidden><h3>01　USB 插了，检测怎么没反应？</h3><button type="button" class="cue" data-t="0.44251" data-stop="2.80479"><time>00:00</time><span>你看，这是我前段时间自己画的</span></button><button type="button" class="cue" data-t="2.82279" data-stop="5.28484"><time>00:02</time><span>一块 FOC 电机驱动板。</span></button><button type="button" class="cue" data-t="5.30284" data-stop="7.99000"><time>00:05</time><span>直径就二十六毫米，这么点儿大。</span></button><button type="button" class="cue" data-t="8.05389" data-stop="9.54552"><time>00:08</time><span>调这块板子的时候，</span></button><button type="button" class="cue" data-t="9.56352" data-stop="11.02839"><time>00:09</time><span>我碰到个怪事儿。</span></button><button type="button" class="cue" data-t="11.04639" data-stop="12.04017"><time>00:11</time><span>线接对了，</span></button><button type="button" class="cue" data-t="12.05817" data-stop="14.57229"><time>00:12</time><span>USB 收发数据都没问题，</span></button><button type="button" class="cue" data-t="14.59029" data-stop="16.34959"><time>00:14</time><span>可板子上的插入检测，</span></button><button type="button" class="cue" data-t="16.36759" data-stop="17.69000"><time>00:16</time><span>愣是没反应。</span></button><h3>02　对照厂图，找出 Q1 的脚序问题</h3><button type="button" class="cue" data-t="18.19577" data-stop="19.20861"><time>00:18</time><span>我在这块板上，</span></button><button type="button" class="cue" data-t="19.22661" data-stop="21.68659"><time>00:19</time><span>把通信和插入检测分开做了。</span></button><button type="button" class="cue" data-t="21.70459" data-stop="24.08747"><time>00:21</time><span>插没插上，我用一颗数字三极管，</span></button><button type="button" class="cue" data-t="24.10547" data-stop="26.68724"><time>00:24</time><span>来检测 USB 的五伏电压。</span></button><button type="button" class="cue" data-t="26.70524" data-stop="30.01703"><time>00:26</time><span>按理说，线一插上，三极管一导通，</span></button><button type="button" class="cue" data-t="30.03503" data-stop="32.31490"><time>00:30</time><span>就会把单片机的这个脚拉低。</span></button><button type="button" class="cue" data-t="32.33290" data-stop="35.05833"><time>00:32</time><span>可我一测，怎么一直都是高电平啊？</span></button><button type="button" class="cue" data-t="35.11690" data-stop="37.13594"><time>00:35</time><span>后来我把原厂手册翻出来，</span></button><button type="button" class="cue" data-t="37.15394" data-stop="38.71546"><time>00:37</time><span>跟我画的封装一对。</span></button><button type="button" class="cue" data-t="38.73346" data-stop="41.79833"><time>00:38</time><span>好家伙，这两个脚啊，我给画反了。</span></button><button type="button" class="cue" data-t="42.12833" data-stop="43.29614"><time>00:42</time><span>其实我发现啊，</span></button><button type="button" class="cue" data-t="43.31414" data-stop="46.08193"><time>00:43</time><span>往往越简单的地方，越容易忽略。</span></button><button type="button" class="cue" data-t="46.09993" data-stop="49.75363"><time>00:46</time><span>像电机驱动、电流采样比较敏感的电路，</span></button><button type="button" class="cue" data-t="49.77163" data-stop="52.24823"><time>00:49</time><span>画的时候我都会反复地去翻手册，</span></button><button type="button" class="cue" data-t="52.26623" data-stop="53.34033"><time>00:52</time><span>检查好几遍。</span></button><button type="button" class="cue" data-t="53.35833" data-stop="55.28685"><time>00:53</time><span>但是像这种三极管，</span></button><button type="button" class="cue" data-t="55.30485" data-stop="58.03200"><time>00:55</time><span>平时用得多了，反而就没那么在意了。</span></button><h3>03　改过的封装，怎么又出现在清单上？</h3><button type="button" class="cue" data-t="58.36223" data-stop="59.74317"><time>00:58</time><span>我先在 PCB 里，</span></button><button type="button" class="cue" data-t="59.76117" data-stop="61.87083"><time>00:59</time><span>把这两个脚的位置调了过来。</span></button><button type="button" class="cue" data-t="61.88883" data-stop="65.04700"><time>01:01</time><span>再一看，库里那份封装，还是反的。</span></button><button type="button" class="cue" data-t="65.06500" data-stop="68.17157"><time>01:05</time><span>你看，这俩封装，名字一模一样。</span></button><button type="button" class="cue" data-t="68.18957" data-stop="70.19050"><time>01:08</time><span>我要是直接拿旧库一更新，</span></button><button type="button" class="cue" data-t="70.20850" data-stop="71.64161"><time>01:10</time><span>刚改好的这两个脚，</span></button><button type="button" class="cue" data-t="71.65961" data-stop="73.18000"><time>01:11</time><span>不就又反回去了吗？</span></button><button type="button" class="cue" data-t="73.29896" data-stop="75.55568"><time>01:13</time><span>我就照着板上改好的脚位，</span></button><button type="button" class="cue" data-t="75.57368" data-stop="77.72052"><time>01:15</time><span>在库里新建了一份封装。</span></button><button type="button" class="cue" data-t="77.73852" data-stop="79.54469"><time>01:17</time><span>后来，我想把原理图里的</span></button><button type="button" class="cue" data-t="79.56269" data-stop="81.30293"><time>01:19</time><span>几处标注和器件资料，</span></button><button type="button" class="cue" data-t="81.32093" data-stop="82.67700"><time>01:21</time><span>同步到 PCB 上。</span></button><button type="button" class="cue" data-t="82.69500" data-stop="84.23376"><time>01:22</time><span>打开更新列表一看，</span></button><button type="button" class="cue" data-t="84.25176" data-stop="87.15700"><time>01:24</time><span>怎么连换封装这一项，也给勾上了？</span></button><button type="button" class="cue" data-t="87.17500" data-stop="88.68950"><time>01:27</time><span>我要是没多看这一眼，</span></button><button type="button" class="cue" data-t="88.70750" data-stop="91.13200"><time>01:28</time><span>点个确定，封装也就跟着换了。</span></button><h3>04　这一步交给 AI，谁来核对？</h3><button type="button" class="cue" data-t="91.31000" data-stop="93.94296"><time>01:31</time><span>我自己点的时候，还能在这儿停一下。</span></button><button type="button" class="cue" data-t="93.96096" data-stop="95.16483"><time>01:33</time><span>可要是这一步，</span></button><button type="button" class="cue" data-t="95.18283" data-stop="96.81500"><time>01:35</time><span>我交给 AI 去做呢？</span></button><button type="button" class="cue" data-t="96.94000" data-stop="98.49800"><time>01:36</time><span>AI 改起来是快。</span></button><button type="button" class="cue" data-t="98.51600" data-stop="101.28200"><time>01:38</time><span>可我每次还得回过头来，挨个儿看一遍。</span></button><button type="button" class="cue" data-t="101.30000" data-stop="103.15200"><time>01:41</time><span>我让它改的，都改了吗？</span></button><button type="button" class="cue" data-t="103.17000" data-stop="104.73500"><time>01:43</time><span>那我没让它动的呢？</span></button><button type="button" class="cue" data-t="104.76656" data-stop="107.80967"><time>01:44</time><span>就拿这块板子来说，我都打过样了。</span></button><button type="button" class="cue" data-t="107.82767" data-stop="109.52396"><time>01:47</time><span>我只让它同步资料，</span></button><button type="button" class="cue" data-t="109.54196" data-stop="111.42872"><time>01:49</time><span>哪怕新封装是对的，</span></button><button type="button" class="cue" data-t="111.44672" data-stop="113.79856"><time>01:51</time><span>换之前也得先问我一声。</span></button><button type="button" class="cue" data-t="113.81656" data-stop="116.28488"><time>01:53</time><span>所以我就想，能不能在动手之前，</span></button><button type="button" class="cue" data-t="116.30288" data-stop="118.62172"><time>01:56</time><span>先让它把准备改的东西列出来？</span></button><button type="button" class="cue" data-t="118.63972" data-stop="120.39014"><time>01:58</time><span>等改完了，再对着工程，</span></button><button type="button" class="cue" data-t="120.40814" data-stop="121.87156"><time>02:00</time><span>一项一项地验收。</span></button><button type="button" class="cue" data-t="121.98173" data-stop="124.59302"><time>02:01</time><span>于是我就给自己做了这么个工具，</span></button><button type="button" class="cue" data-t="124.61102" data-stop="126.44156"><time>02:04</time><span>叫 Atlas ECO。</span></button><h3>05　用当时的 Pocket2 工程重放</h3><button type="button" class="cue" data-t="126.91833" data-stop="129.68183"><time>02:06</time><span>来，咱们就拿刚才这块板子试一下。</span></button><button type="button" class="cue" data-t="129.69983" data-stop="132.30164"><time>02:09</time><span>这是我当时存下来的一份工程。</span></button><button type="button" class="cue" data-t="132.31964" data-stop="134.79365"><time>02:12</time><span>这回，我只想同步器件资料，</span></button><button type="button" class="cue" data-t="134.81165" data-stop="137.46333"><time>02:14</time><span>封装、布局、走线，都别动。</span></button><button type="button" class="cue" data-t="137.59833" data-stop="139.99127"><time>02:17</time><span>你看，这是它列出来的计划。</span></button><button type="button" class="cue" data-t="140.00927" data-stop="142.47764"><time>02:20</time><span>九个电阻的标注，晶振的频率，</span></button><button type="button" class="cue" data-t="142.49564" data-stop="145.97333"><time>02:22</time><span>还有连接器的资料，加起来正好十一项。</span></button><button type="button" class="cue" data-t="146.10833" data-stop="148.38516"><time>02:26</time><span>咱们再打开嘉立创的更新列表。</span></button><button type="button" class="cue" data-t="148.40316" data-stop="150.79895"><time>02:28</time><span>你看这儿，默认勾了多少项？</span></button><button type="button" class="cue" data-t="150.81695" data-stop="151.81333"><time>02:30</time><span>十二项。</span></button><button type="button" class="cue" data-t="151.89833" data-stop="153.30511"><time>02:31</time><span>多出来的这项，</span></button><button type="button" class="cue" data-t="153.32311" data-stop="155.52250"><time>02:33</time><span>是要把这颗三极管的封装，</span></button><button type="button" class="cue" data-t="155.54050" data-stop="157.59866"><time>02:35</time><span>换成我后来新建的那一版。</span></button><h3>06　先同步 11 项，Q1 单独确认</h3><button type="button" class="cue" data-t="157.71235" data-stop="159.50191"><time>02:37</time><span>前面画反的那两个脚，</span></button><button type="button" class="cue" data-t="159.51991" data-stop="161.45326"><time>02:39</time><span>我在这版里已经改过来了。</span></button><button type="button" class="cue" data-t="161.47126" data-stop="163.24786"><time>02:41</time><span>可我只让它同步资料，</span></button><button type="button" class="cue" data-t="163.26586" data-stop="167.13167"><time>02:43</time><span>所以 Atlas 把换封装这一项单独标了出来。</span></button><button type="button" class="cue" data-t="167.15667" data-stop="168.54534"><time>02:47</time><span>我先取消这一项，</span></button><button type="button" class="cue" data-t="168.56334" data-stop="171.14534"><time>02:48</time><span>把十一项资料同步过去。</span></button><button type="button" class="cue" data-t="171.16334" data-stop="172.41200"><time>02:51</time><span>封装我确认过了，</span></button><button type="button" class="cue" data-t="172.43000" data-stop="173.95167"><time>02:52</time><span>再单独更新。</span></button><h3>07　重开工程，核对焊盘与更新清单</h3><button type="button" class="cue" data-t="174.34413" data-stop="175.84733"><time>02:54</time><span>保存，再打开。</span></button><button type="button" class="cue" data-t="175.86533" data-stop="177.26474"><time>02:55</time><span>跟更新前一比，</span></button><button type="button" class="cue" data-t="177.28274" data-stop="180.18885"><time>02:57</time><span>两百八十六个焊盘的连接都没变，</span></button><button type="button" class="cue" data-t="180.20685" data-stop="181.86667"><time>03:00</time><span>更新列表也空了。</span></button><button type="button" class="cue" data-t="182.13167" data-stop="184.11484"><time>03:02</time><span>该改的，一项没漏。</span></button><button type="button" class="cue" data-t="184.13284" data-stop="187.10667"><time>03:04</time><span>多出来的那一项，等我点头才改。</span></button></div>
+<div class="tools"><button id="demo" type="button">从工程演示开始</button><label for="speed">倍速</label><select id="speed"><option value="0.75">0.75×</option><option value="0.85">0.85×</option><option value="1" selected>1.0×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option><option value="1.5">1.5×</option></select></div>
+</div></aside>
+</div>
+<p id="err" role="status"></p>
+<div class="links"><a href="Media/Atlas-ECO.mp4" download>下载视频　MP4</a><a href="Media/Atlas-ECO.srt" download>中文字幕　SRT</a><a href="Media/script.md">讲解稿</a><a href="Media/cover.png" download>封面</a></div>
+<div class="steps"><h2>操作定格</h2><p>点选时间点暂停在对应画面，按空格继续。</p></div>
+<div class="marks"><button type="button" class="mark" data-t="143.07894" ><time>02:23</time><span>计划 11 项</span></button><button type="button" class="mark" data-t="155.93739" ><time>02:35</time><span>清单 12 项</span></button><button type="button" class="mark" data-t="163.96586" ><time>02:43</time><span>额外项 Q1</span></button><button type="button" class="mark" data-t="168.37667" ><time>02:48</time><span>取消勾选</span></button><button type="button" class="mark" data-t="169.40334" ><time>02:49</time><span>11 项匹配</span></button><button type="button" class="mark" data-t="173.00000" ><time>02:52</time><span>单独更新 Q1</span></button><button type="button" class="mark" data-t="178.45274" ><time>02:58</time><span>焊盘网络</span></button><button type="button" class="mark" data-t="181.01685" ><time>03:01</time><span>待更新为零</span></button></div>
+<section id="case"><div class="kicker">01　/　FOC_Pocket2</div>
+<h2>我只想同步 11 项资料，第 12 项从哪来？</h2>
+<p class="intro">我对照厂图修正了板上 Q1 的脚位，后来又给它建了新版封装 R2。这次只打算更新 9 个电阻的阻值标注、J6 的资料和 Y1 的频率。打开更新清单时，换封装也被勾上了。试着取消下面这一项，看看验收结果有什么变化。</p>
+<div class="try"><label><input type="checkbox" id="q1" checked>Q1　更新封装</label><span id="footpath">ROHM_EMT3_DTC114EETL_FP2_R2</span><output id="verdict" aria-live="polite"></output></div>
+<p class="note">勾选框在两份历史记录间切换，只改变本页展示。<a href="../examples/observed.json">核对原始统计</a></p>
+<details>
+<summary>对照第一轮勾选前后的清单</summary>
+
+<div class="tablewrap"><table><thead><tr><th>器件</th><th>变更字段</th><th>目标值</th><th>初始勾选 · 12</th><th>资料同步 · 11</th></tr></thead><tbody><tr><td>J6</td><td>数据手册</td><td>5040501291_sd.pdf</td><td>勾选</td><td>勾选</td></tr><tr class="q"><td>Q1</td><td>封装</td><td>ROHM_EMT3_DTC114EETL_FP2_R2</td><td>勾选</td><td>取消</td></tr><tr><td>R11</td><td>阻值标注</td><td>47 kΩ</td><td>勾选</td><td>勾选</td></tr><tr><td>R13</td><td>阻值标注</td><td>75 kΩ</td><td>勾选</td><td>勾选</td></tr><tr><td>R14</td><td>阻值标注</td><td>24 kΩ</td><td>勾选</td><td>勾选</td></tr><tr><td>R15</td><td>阻值标注</td><td>10 kΩ</td><td>勾选</td><td>勾选</td></tr><tr><td>R16</td><td>阻值标注</td><td>10 kΩ</td><td>勾选</td><td>勾选</td></tr><tr><td>R17</td><td>阻值标注</td><td>1 kΩ</td><td>勾选</td><td>勾选</td></tr><tr><td>R19</td><td>阻值标注</td><td>1 kΩ</td><td>勾选</td><td>勾选</td></tr><tr><td>R22</td><td>阻值标注</td><td>4.7 kΩ</td><td>勾选</td><td>勾选</td></tr><tr><td>R23</td><td>阻值标注</td><td>4.7 kΩ</td><td>勾选</td><td>勾选</td></tr><tr><td>Y1</td><td>频率标注</td><td>16 MHz</td><td>勾选</td><td>勾选</td></tr></tbody></table></div>
+</details>
+<p class="intro" style="margin-top:14px">我先同步 11 项资料，再单独确认 Q1 的修订。保存重开后，286 个焊盘的网络与更新前一致，ERC、DRC 均通过，飞线和待更新项都为 0。</p>
+<p class="note">演示使用 Pocket2 工程副本与实际导出的 ECO 清单。勾选操作按历史记录重现，Atlas 在本地重新检查。保存、重开与 ERC、DRC 结果取自当时的嘉立创 EDA 记录。</p>
+</section>
+<section id="run"><div class="kicker">02　/　AtlasBench</div><h2>换一块教学板，自己跑一次</h2>
+<p class="intro">在教学板上，我故意漏掉 R1 的标注，再多换一个 Q1 的封装。总数仍是 11，实际只完成了 10 项。这组反例可以随包复现，用到的器件和尺寸来自独立构造的教学工程。</p>
+<div class="rgrid"><div><h3>直接看结果</h3><p><a href="../demo/index.html">比较全部五组</a>　<a href="../demo/plan/preview.html">查看改动计划</a>　<a href="../demo/same/report.html">等数替换报告</a></p><p><a href="../demo/native/report.html">原生重开记录</a>　<a href="../bench/AtlasBench.epro2" download>原始教学板</a>　<a href="../demo/candidate.epro2" download>正常副本</a></p></div>
+<div><h3>本机复现</h3><p>使用 Python 3.11 或以上版本，在解压后的仓库根目录运行下方命令。输出目录需为新目录。正常组应为 OFFLINE，其他四组均为 BLOCK。</p></div></div>
+<pre>python -m bench.replay runs/first-replay</pre>
+<p class="note ref">离线重放使用已保存的意图。<a href="Materials/verify.md">复现与原生验证</a>　<a href="../README.md">中文 README</a>　<a href="Materials/entry.md">目标验收表</a></p>
+</section>
+<footer><span>mondraker　/　Atlas ECO</span><span>#嘉立创EDA AI生态热身赛</span></footer>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), list=s=>[...document.querySelectorAll(s)], v=$('video');
+const ch=list('.chapter'), sent=list('.cue'), marks=list('.mark'), tabs=list('[role=tab]'), pane=$('#script');
+const stamp=t=>[Math.floor(t/60),Math.floor(t%60)].map(n=>String(n).padStart(2,'0')).join(':');
+const current=(arr,t)=>{let a=0,b=arr.length;while(a<b){const mid=(a+b)>>1;if(+arr[mid].dataset.t<=t+.001)a=mid+1;else b=mid}return arr[Math.max(a-1,0)]};
+let activeChapter,activeSentence,followAfter=0;
+function point(old,node){
+  if(old!==node){if(old)old.removeAttribute('aria-current');node.setAttribute('aria-current','true')}
+  return node;
+}
+function follow(){
+  if(!activeSentence||pane.hidden)return;
+  const top=activeSentence.getBoundingClientRect().top-pane.getBoundingClientRect().top;
+  if(top<12||top+activeSentence.clientHeight>pane.clientHeight-10)
+    pane.scrollTop+=top-pane.clientHeight*.36;
+}
+function tick(){
+  const t=v.currentTime;
+  $('#now').textContent=stamp(t);
+  activeChapter=point(activeChapter,current(ch,t));
+  const cue=current(sent,t);
+  if(cue!==activeSentence){activeSentence=point(activeSentence,cue); if(Date.now()>=followAfter)follow()}
+  for(const mark of marks){
+    if(v.paused&&Math.abs(t-(+mark.dataset.t))<.04)mark.setAttribute('aria-current','true');
+    else mark.removeAttribute('aria-current');
+  }
+}
+function play(){
+  const p=v.play();
+  if(p)p.catch(e=>{if(e.name!=='AbortError')$('#err').textContent='请点视频上的播放键继续。'})
+}
+function go(t,autoplay){
+  v.pause(); v.currentTime=t; followAfter=0; tick();
+  if(autoplay)play();
+  if(innerWidth<=1045){const r=v.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)v.scrollIntoView({block:'start'})}
+}
+function toggle(tab){
+  for(const el of tabs){
+    const on=tab===el;
+    el.setAttribute('aria-selected',String(on));el.tabIndex=on?0:-1;
+    document.getElementById(el.getAttribute('aria-controls')).hidden=!on
+  }
+  followAfter=0;follow()
+}
+for(const tab of tabs){
+  tab.onclick=()=>toggle(tab);
+  tab.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+    e.preventDefault();const next=tabs[e.key==='Home'?0:e.key==='End'?1:1-tabs.indexOf(tab)];
+    next.focus();toggle(next)
+  }}
+}
+for(const el of list('button[data-t]'))el.onclick=()=>go(+el.dataset.t,!el.classList.contains('mark'));
+for(const k of ['pointerdown','wheel','touchstart'])pane.addEventListener(k,()=>{followAfter=Date.now()+4500},{passive:true});
+$('#demo').dataset.t=ch[4].dataset.t;
+$('#demo').onclick=()=>go(+ch[4].dataset.t,true);
+$('#speed').onchange=e=>v.playbackRate=+e.target.value;
+for(const k of ['loadedmetadata','timeupdate','seeked','play','pause','ended'])v.addEventListener(k,tick);
+v.addEventListener('playing',()=>$('#err').textContent='');
+v.addEventListener('error',()=>$('#err').textContent='无法读取视频。请检查 Media 文件夹是否完整。');
+v.addEventListener('ratechange',()=>{const s=$('#speed');if([...s.options].some(o=>+o.value===v.playbackRate))s.value=String(v.playbackRate)});
+document.addEventListener('keydown',e=>{
+ if(e.code!=='Space'||e.target.matches('video,select,input,summary,a,[role=tab],button:not(.mark)')||e.ctrlKey||e.altKey||e.metaKey)return;
+ e.preventDefault();if(!e.repeat){if(v.paused)play();else v.pause()}
+});
+tick();
+</script>
+<script>
+const states={"start": {"checked": 12, "missing": [], "extra": ["Q1:封装"], "unchecked": [], "ok": false}, "applied": {"checked": 11, "missing": [], "extra": [], "unchecked": ["Q1:封装"], "ok": true}};
+const choice=document.getElementById("q1");
+function renderChoice(){const r=choice.checked?states.start:states.applied;
+document.getElementById("verdict").textContent=r.checked+" 项勾选　·　"+(r.ok?"11/11 匹配，可以同步资料":"超出计划，先确认 "+r.extra[0].replace(":"," "))}
+choice.onchange=renderChoice;renderChoice()
+</script></body></html>

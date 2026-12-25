@@ -25,3 +25,9 @@ eprj3-intro.md
 !demo/reject-omission.epro2
 !demo/reject-same.epro2
 !demo/reject-swap.epro2
+
+# Local review and private-project utilities
+/contest/Materials/checklist.md
+/examples/pack.py
+/examples/replay.py
+*.bundle
