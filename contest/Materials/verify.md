@@ -1,6 +1,6 @@
 # 如何核对 Atlas ECO 的演示结果
 
-[分章播放](../index.html) · [讲解稿](../Media/script.md) · [五组交互对照](../../demo/index.html) · [完整使用说明](../../README.md)
+[B 站演示](https://www.bilibili.com/video/BV1XCSgz4E1Q/) · [分章播放](../index.html) · [讲解稿](../Media/script.md) · [五组交互对照](../../demo/index.html) · [完整使用说明](../../README.md)
 
 ## 在视频里核对 FOC Pocket2 的两次更新
 

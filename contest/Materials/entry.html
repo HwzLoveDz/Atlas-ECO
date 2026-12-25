@@ -95,7 +95,7 @@ button{background:var(--jade);cursor:pointer;color:white;border:none;padding:7px
 }
 </style></head>
 <body>
-<nav class="web"><a href="../index.html">分章观看</a><a href="Atlas-ECO.pdf">PDF</a><a href="entry.md">Markdown</a><a href="verify.md">核验说明</a><a href="#texts">复制简介</a></nav>
+<nav class="web"><a href="https://www.bilibili.com/video/BV1XCSgz4E1Q/">B 站观看</a><a href="../index.html">分章观看</a><a href="Atlas-ECO.pdf">PDF</a><a href="entry.md">Markdown</a><a href="verify.md">核验说明</a><a href="#texts">复制简介</a></nav>
 <main>
 <article>
 <header><img class="logo" src="../Media/mondraker.png" alt="mondraker" width="50" height="50"><div><b>mondraker</b><small>#嘉立创EDA AI生态热身赛</small></div><i></i><div class="side"><b>作品介绍</b><small>AI Agent　 /　 01　/　02</small></div></header>
@@ -125,7 +125,21 @@ button{background:var(--jade);cursor:pointer;color:white;border:none;padding:7px
 <footer><span>Atlas ECO　 /　 JLC EDA 智能改版验收 Agent</span><strong>mondraker</strong></footer>
 </article>
 <article class="web" id="texts"><h2>作品与视频简介</h2>
-<section><div><h3>作品名称</h3><button data-id="field0" type="button">复制</button></div><p id="field0">Atlas ECO｜JLC EDA 智能改版验收 Agent</p></section><section><div><h3>一句话简介</h3><button data-id="field1" type="button">复制</button></div><p id="field1">用一张改版清单，查出原理图转 PCB 时漏改和多改的项目。</p></section><section><div><h3>短介绍</h3><button data-id="field2" type="button">复制</button></div><p id="field2">我只想把 11 项器件资料同步到 PCB，编辑器却默认勾了 12 项。Atlas ECO 按计划逐项核对，把额外的 Q1 封装更新单独列出，等我确认后再改。保存重开后，286 个焊盘的连接全部保持不变。</p></section><section><div><h3>目标完成简述</h3><button data-id="field3" type="button">复制</button></div><p id="field3">用 FOC Pocket2 和 ASM2464 两份工程副本验证了改版验收流程。Pocket2 的 11 项资料全部匹配，额外的 Q1 封装更新经单独确认后执行。重开后待更新项为 0，286 个焊盘的网络均未变。双板共拦截 42 个离线注入错误。ASM2464 原有的 1 组属性告警涉及 12 个对象，仍待复核。另提供独立教学工程，可离线重放 5 组对照。</p></section><section><div><h3>视频标题</h3><button data-id="field4" type="button">复制</button></div><p id="field4">我给自己的 PCB 设计做了一个 AI 审查员</p></section><section><div><h3>视频简介</h3><button data-id="field5" type="button">复制</button></div><p id="field5">调试 FOC Pocket2 时，USB 能传数据，插入检测却一直没反应。我对照原厂手册，发现自己把 Q1 的两个脚画反了。修正封装后，下一次只想同步器件资料，更新清单里却又勾上了换封装。这次拿当时的工程和清单重放，看看 Atlas ECO 怎么把这两件事分开验收。
+<section><div><h3>作品名称</h3><button data-id="field0" type="button">复制</button></div><p id="field0">Atlas ECO｜JLC EDA 智能改版验收 Agent</p></section><section><div><h3>一句话简介</h3><button data-id="field1" type="button">复制</button></div><p id="field1">把原理图改动同步到 PCB 时，逐项核对器件和字段，找出漏改和多改的地方。</p></section><section><div><h3>短介绍</h3><button data-id="field2" type="button">复制</button></div><p id="field2">两次都改了 11 项，为什么一次通过，一次被拦下？Atlas ECO 逐项核对改版计划和工程副本，指出漏掉的 R1 阻值标注和多改的 Q1 封装。下载教学板，用一条命令就能重放这组对照。</p></section><section><div><h3>立项目标完成情况简述</h3><button data-id="field3" style="white-space:pre-line" type="button">复制</button></div><p id="field3" style="white-space:pre-line">我给 FOC Pocket2 同步器件资料时，计划改 11 项，嘉立创 EDA 默认勾了 12 项。多出的是 Q1 的封装。那颗三极管的脚位我已经在 PCB 上调正了，新建的 R2 封装也沿用了正确脚位。可这次我只想同步资料，换封装要另做一次确认。把改板交给 AI 以后，我希望它也能分清这两件事。
+
+我把这条要求做成了 Atlas ECO。Codex 中的 OpenAI GPT-6 负责理解需求，程序从工程里读出器件、字段、原值和目标值，列出本轮要保留的封装、布局、走线和网络。确认后只修改工程副本。独立的验收程序再按器件唯一 ID 和字段逐项核对，并检查保存、关闭、重开后的结果。
+
+视频用当时的工程和清单重放了两轮更新。第一轮取消 Q1，9 项电阻标注、Y1 频率和 J6 数据手册链接全部匹配。第二轮单独确认 Q1 换用 R2。换封装前后，286 个 PCB 焊盘的网络逐一一致。重开后 ERC、DRC 通过，飞线和待更新项均为 0。
+
+如果漏掉一项，又多改一项呢？仓库附了独立教学板 AtlasBench。正常组和故障组都改了 11 项，故障组只命中 10 项。报告同时指出漏掉的 R1 阻值标注和多改的 Q1 封装。用 Python 3.11 及以上版本，在仓库根目录运行 python -m bench.replay runs/demo，可以离线复现这两组，再试单独漏改、单独多改和同名封装换脚。
+
+在 Pocket2 和 ASM2464 两套工程副本上，分别核对了 11 项和 4 项资料，42 个离线注入的错误全部被拦截。ASM2464 原有的一组属性告警涉及 12 个对象，保留待复核。兼容换料仅在合成样例上验证。</p></section><section><div><h3>视频标题</h3><button data-id="field4" type="button">复制</button></div><p id="field4">我给自己的 PCB 设计做了一个 AI 审查员</p></section><section><div><h3>视频简介</h3><button data-id="field5" type="button">复制</button></div><p id="field5">调试 FOC Pocket2 时，USB 能传数据，插入检测却一直没反应。我对照原厂手册，发现自己把 Q1 的两个脚画反了。修正封装后，下一次只想同步器件资料，更新清单里却又勾上了换封装。这次拿当时的工程和清单重放，看看 Atlas ECO 怎么把这两件事分开验收。
+
+Atlas ECO 源码与复现示例
+https://github.com/HwzLoveDz/Atlas-ECO
+
+嘉立创 EDA 赛事主页
+https://oshwhub.com/activities/ai-hardware-tool-ecosystem
 
 00:00　USB 插了，检测怎么没反应？
 00:17　对照厂图，找出 Q1 的脚序问题
@@ -136,6 +150,7 @@ button{background:var(--jade);cursor:pointer;color:white;border:none;padding:7px
 02:54　重开工程，核对焊盘与更新清单
 
 #嘉立创EDA AI生态热身赛</p></section>
+<p>源代码和文档按 <a href="../../LICENSE">Apache License 2.0</a> 开源。<a href="../../COPYRIGHT.md">个人 LOGO、视频和封面保留版权</a>。</p>
 </article></main>
 <script>
 document.querySelectorAll('button[data-id]').forEach(btn=>btn.onclick=async()=>{
